@@ -150,6 +150,14 @@ main.ex { max-width: 980px; margin: 0 auto; padding-inline: 20px; padding-block:
   <p class="lesson-goal">Goal: trace each call down to the <span data-term="base case">base case</span>. Then trace each return back up.</p>
 </header>
 
+<section aria-labelledby="h-real">
+  <span class="ex-eyebrow">Real life first</span>
+  <h2 id="h-real">Analogies, uses and examples</h2>
+  <p class="panel-note">Read the analogy, then press <strong>Try it ↓</strong> to see the same idea in the widget.</p>
+  <div id="reallife"></div>
+</section>
+
+
 <section class="widget" aria-labelledby="h-stack">
   <span class="ex-eyebrow">Call-stack stepper</span>
   <h2 id="h-stack">One box for each call</h2>
@@ -210,7 +218,7 @@ main.ex { max-width: 980px; margin: 0 auto; padding-inline: 20px; padding-block:
   </div>
 </section>
 <section aria-labelledby="h-quiz"><span class="ex-eyebrow">Quick check</span><h2 id="h-quiz">Past-test style questions</h2><div id="quiz"></div></section>
-<footer class="ex-muted">Rendered from model.md · source: study/04-recursion.md</footer>
+<footer class="ex-muted">Rendered from model.md · real-life cards extend the Gemini study notes · source: study/04-recursion.md</footer>
 </main>
 <script type="application/json" id="explainer-model">{"factorial_4": 24, "gcd_example": {"a": 48, "b": 18, "result": 6}, "fib_calls": {"n5": 15, "n10": 177, "n20": 21891}, "fib_growth": 1.618}</script>
 <script id="explainer-toolkit-js">
@@ -406,6 +414,7 @@ const Explainer = (() => {
 </script>
 <script src="../../data/glossary.js"></script>
 <script src="../../data/quizzes.js"></script>
+<script src="../../data/reallife.js"></script>
 <script src="../../core/core.js"></script>
 <script>
 DSA.shell("04-recursion");
@@ -591,6 +600,7 @@ function drawFib(n) {
 }
 fibN.on(drawFib); drawFib(fibN.get());
 
+DSA.reallife(document.getElementById("reallife"), "04-recursion");
 DSA.quiz(document.getElementById("quiz"), "04-recursion");
 </script>
 </body>

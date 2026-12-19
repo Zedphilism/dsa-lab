@@ -148,6 +148,14 @@ main.ex { max-width: 980px; margin: 0 auto; padding-inline: 20px; padding-block:
   <p class="lesson-goal">Goal: step through bubble, selection, and insertion sort. Count each <span data-term="comparison">comparison</span> and each <span data-term="swap">swap</span>.</p>
 </header>
 
+<section aria-labelledby="h-real">
+  <span class="ex-eyebrow">Real life first</span>
+  <h2 id="h-real">Analogies, uses and examples</h2>
+  <p class="panel-note">Read the analogy, then press <strong>Try it ↓</strong> to see the same idea in the widget.</p>
+  <div id="reallife"></div>
+</section>
+
+
 <section class="widget" id="w-sort" aria-labelledby="h-sort">
   <span class="ex-eyebrow">Bar race · step mode</span>
   <h2 id="h-sort">Watch one comparison at a time</h2>
@@ -249,7 +257,7 @@ main.ex { max-width: 980px; margin: 0 auto; padding-inline: 20px; padding-block:
   <h2 id="h-quiz">Past-test style questions</h2>
   <div id="quiz"></div>
 </section>
-<footer class="ex-muted">Rendered from model.md · source: study/06-simple-sorting-and-searching.md</footer>
+<footer class="ex-muted">Rendered from model.md · real-life cards extend the Gemini study notes · source: study/06-simple-sorting-and-searching.md</footer>
 </main>
 <script type="application/json" id="explainer-model">{"example": [7, 8, 3, 1, 6], "sorted_example": [2, 4, 6, 8, 10], "bubble_example": {"comparisons": 10, "swaps": 7}, "selection_sorted": {"comparisons": 10, "swap_calls": 4, "moves": 0}, "insertion_example": {"comparisons": 9, "shifts": 7}, "insertion_sorted": {"comparisons": 4, "shifts": 0}, "search_n": 15, "search_max_probes": 4}</script>
 <script id="explainer-toolkit-js">
@@ -445,6 +453,7 @@ const Explainer = (() => {
 </script>
 <script src="../../data/glossary.js"></script>
 <script src="../../data/quizzes.js"></script>
+<script src="../../data/reallife.js"></script>
 <script src="../../core/core.js"></script>
 <script>
 DSA.shell("06-simple-sort");
@@ -688,6 +697,7 @@ document.getElementById("tbl-copy").addEventListener("click", async () => {
 });
 runTable();
 
+DSA.reallife(document.getElementById("reallife"), "06-simple-sort");
 DSA.quiz(document.getElementById("quiz"), "06-simple-sort");
 </script>
 </body>

@@ -146,6 +146,14 @@ main.ex { max-width: 980px; margin: 0 auto; padding-inline: 20px; padding-block:
   <p class="lesson-goal">Goal: divide the problem, solve each part, and combine the results. See why quick sort can fail on sorted data.</p>
 </header>
 
+<section aria-labelledby="h-real">
+  <span class="ex-eyebrow">Real life first</span>
+  <h2 id="h-real">Analogies, uses and examples</h2>
+  <p class="panel-note">Read the analogy, then press <strong>Try it ↓</strong> to see the same idea in the widget.</p>
+  <div id="reallife"></div>
+</section>
+
+
 <section class="widget" aria-labelledby="h-merge">
   <span class="ex-eyebrow">Recursion tree player · merge sort</span>
   <h2 id="h-merge">Split down, merge up</h2>
@@ -228,7 +236,7 @@ main.ex { max-width: 980px; margin: 0 auto; padding-inline: 20px; padding-block:
 </section>
 
 <section aria-labelledby="h-quiz"><span class="ex-eyebrow">Quick check</span><h2 id="h-quiz">Past-test style questions</h2><div id="quiz"></div></section>
-<footer class="ex-muted">Rendered from model.md · source: study/07-advanced-sorting.md</footer>
+<footer class="ex-muted">Rendered from model.md · real-life cards extend the Gemini study notes · source: study/07-advanced-sorting.md</footer>
 </main>
 <script type="application/json" id="explainer-model">{"merge_example": [38, 16, 27, 39, 12, 27], "merge_sorted": [12, 16, 27, 27, 38, 39], "merge_comparisons": 11, "partition_example": [5, 15, 7, 2, 4, 1, 8, 10, 3], "partition_result": [3, 2, 4, 1, 5, 15, 8, 10, 7], "partition_pivot_index": 4, "race_nlogn_1000": 9966, "race_half_n2_1000": 500000, "sorted8_quick": {"comparisons": 28, "levels": 7}, "sorted8_median": {"comparisons": 13}}</script>
 <script id="explainer-toolkit-js">
@@ -424,6 +432,7 @@ const Explainer = (() => {
 </script>
 <script src="../../data/glossary.js"></script>
 <script src="../../data/quizzes.js"></script>
+<script src="../../data/reallife.js"></script>
 <script src="../../core/core.js"></script>
 <script>
 DSA.shell("07-adv-sort");
@@ -640,6 +649,7 @@ function race() {
 document.getElementById("r-run").addEventListener("click", race);
 race();
 
+DSA.reallife(document.getElementById("reallife"), "07-adv-sort");
 DSA.quiz(document.getElementById("quiz"), "07-adv-sort");
 </script>
 </body>

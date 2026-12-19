@@ -150,6 +150,14 @@ main.ex { max-width: 980px; margin: 0 auto; padding-inline: 20px; padding-block:
   <p class="lesson-goal">Goal: hide the data behind a wall. Let other code use only the public functions. Follow an object from <span data-term="constructor">constructor</span> to <span data-term="destructor">destructor</span>.</p>
 </header>
 
+<section aria-labelledby="h-real">
+  <span class="ex-eyebrow">Real life first</span>
+  <h2 id="h-real">Analogies, uses and examples</h2>
+  <p class="panel-note">Read the analogy, then press <strong>Try it ↓</strong> to see the same idea in the widget.</p>
+  <div id="reallife"></div>
+</section>
+
+
 <section class="widget" aria-labelledby="h-wall">
   <span class="ex-eyebrow">Wall toggle</span>
   <h2 id="h-wall">Private data, public doors</h2>
@@ -220,7 +228,7 @@ main.ex { max-width: 980px; margin: 0 auto; padding-inline: 20px; padding-block:
   </div>
 </section>
 <section aria-labelledby="h-quiz"><span class="ex-eyebrow">Quick check</span><h2 id="h-quiz">Past-test style questions</h2><div id="quiz"></div></section>
-<footer class="ex-muted">Rendered from model.md · source: study/02-adt-and-cpp-classes.md</footer>
+<footer class="ex-muted">Rendered from model.md · real-life cards extend the Gemini study notes · source: study/02-adt-and-cpp-classes.md</footer>
 </main>
 <script type="application/json" id="explainer-model">{"area_2": 50.27, "area_25": 78.54, "default_radius": 1.0, "start_radius": 2.0, "set_value": 9, "bad_radius": -4, "bad_area": 201.06}</script>
 <script id="explainer-toolkit-js">
@@ -416,6 +424,7 @@ const Explainer = (() => {
 </script>
 <script src="../../data/glossary.js"></script>
 <script src="../../data/quizzes.js"></script>
+<script src="../../data/reallife.js"></script>
 <script src="../../core/core.js"></script>
 <script>
 DSA.shell("02-adt");
@@ -561,6 +570,7 @@ function lRender(s) {
 const lStep = DSA.stepper({ controls: document.getElementById("lctl"), caption: document.getElementById("lcap"), code: lcode, render: lRender, make: () => lifeGen(false) });
 document.getElementById("nodel").addEventListener("change", (e) => { lcode.set(LSRC(e.target.checked)); lStep.reset(() => lifeGen(e.target.checked)); });
 
+DSA.reallife(document.getElementById("reallife"), "02-adt");
 DSA.quiz(document.getElementById("quiz"), "02-adt");
 </script>
 </body>

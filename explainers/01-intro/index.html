@@ -160,6 +160,14 @@ main.ex { max-width: 980px; margin: 0 auto; padding-inline: 20px; padding-block:
   <p class="lesson-goal">Goal: match each problem to a <span data-term="data structure">data structure</span>. See LIFO and FIFO happen.</p>
 </header>
 
+<section aria-labelledby="h-real">
+  <span class="ex-eyebrow">Real life first</span>
+  <h2 id="h-real">Analogies, uses and examples</h2>
+  <p class="panel-note">Read the analogy, then press <strong>Try it ↓</strong> to see the same idea in the widget.</p>
+  <div id="reallife"></div>
+</section>
+
+
 <section class="widget" aria-labelledby="h-pick">
   <span class="ex-eyebrow">Pick the structure</span>
   <h2 id="h-pick">Drag each scenario to its structure</h2>
@@ -230,7 +238,7 @@ main.ex { max-width: 980px; margin: 0 auto; padding-inline: 20px; padding-block:
   </div>
 </section>
 <section aria-labelledby="h-quiz"><span class="ex-eyebrow">Quick check</span><h2 id="h-quiz">Past-test style questions</h2><div id="quiz"></div></section>
-<footer class="ex-muted">Rendered from model.md · source: study/01-intro-data-structures.md</footer>
+<footer class="ex-muted">Rendered from model.md · real-life cards extend the Gemini study notes · source: study/01-intro-data-structures.md</footer>
 </main>
 <script type="application/json" id="explainer-model">{"max": 5, "sum_example": [3, -1, 4, -5, 2], "sum_result": 9}</script>
 <script id="explainer-toolkit-js">
@@ -426,6 +434,7 @@ const Explainer = (() => {
 </script>
 <script src="../../data/glossary.js"></script>
 <script src="../../data/quizzes.js"></script>
+<script src="../../data/reallife.js"></script>
 <script src="../../core/core.js"></script>
 <script>
 DSA.shell("01-intro");
@@ -588,6 +597,7 @@ let tArr = M.sum_example.slice();
 const tStep = DSA.stepper({ controls: document.getElementById("tctl"), caption: document.getElementById("tcap"), vars: document.getElementById("tvars"), code: tcode, render: tRender, make: () => sumGen(tArr) });
 document.getElementById("tload").addEventListener("click", () => { const v = DSA.parseNums(document.getElementById("arr").value).slice(0, 10); tArr = v.length ? v : M.sum_example.slice(); document.getElementById("arr").value = tArr.join(" "); tStep.reset(() => sumGen(tArr)); });
 
+DSA.reallife(document.getElementById("reallife"), "01-intro");
 DSA.quiz(document.getElementById("quiz"), "01-intro");
 </script>
 </body>

@@ -153,6 +153,14 @@ main.ex { max-width: 980px; margin: 0 auto; padding-inline: 20px; padding-block:
   <p class="lesson-goal">Goal: count how many times a statement runs. Keep the <span data-term="dominant term">dominant term</span>. Write the <span data-term="big o">Big O</span>.</p>
 </header>
 
+<section aria-labelledby="h-real">
+  <span class="ex-eyebrow">Real life first</span>
+  <h2 id="h-real">Analogies, uses and examples</h2>
+  <p class="panel-note">Read the analogy, then press <strong>Try it ↓</strong> to see the same idea in the widget.</p>
+  <div id="reallife"></div>
+</section>
+
+
 <section class="widget" aria-labelledby="h-loop">
   <span class="ex-eyebrow">Loop counter</span>
   <h2 id="h-loop">Build a loop. Count its steps.</h2>
@@ -229,7 +237,7 @@ main.ex { max-width: 980px; margin: 0 auto; padding-inline: 20px; padding-block:
   </div>
 </section>
 <section aria-labelledby="h-quiz"><span class="ex-eyebrow">Quick check</span><h2 id="h-quiz">Past-test style questions</h2><div id="quiz"></div></section>
-<footer class="ex-muted">Rendered from model.md · source: study/05-algorithm-efficiency-bigO.md</footer>
+<footer class="ex-muted">Rendered from model.md · real-life cards extend the Gemini study notes · source: study/05-algorithm-efficiency-bigO.md</footer>
 </main>
 <script type="application/json" id="explainer-model">{"doubling_n": 1024, "doubling_iterations": 11, "triangle_n": 8, "triangle_sum": 36, "table_8": {"log": 3, "nlog": 24, "n2": 64, "exp": 256}, "table_16": {"log": 4, "nlog": 64, "n2": 256, "exp": 65536}}</script>
 <script id="explainer-toolkit-js">
@@ -425,6 +433,7 @@ const Explainer = (() => {
 </script>
 <script src="../../data/glossary.js"></script>
 <script src="../../data/quizzes.js"></script>
+<script src="../../data/reallife.js"></script>
 <script src="../../core/core.js"></script>
 <script>
 DSA.shell("05-big-o");
@@ -568,6 +577,7 @@ function drawTri() {
 }
 tN.on(drawTri); document.getElementById("t-copy").addEventListener("change", drawTri); drawTri();
 
+DSA.reallife(document.getElementById("reallife"), "05-big-o");
 DSA.quiz(document.getElementById("quiz"), "05-big-o");
 </script>
 </body>

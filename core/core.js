@@ -230,6 +230,20 @@ const DSA = (() => {
     return { update, root };
   }
 
+
+  /* ---------- Real-life cards: analogy, daily life, software, example ---------- */
+  function reallife(el, slug) {
+    const cards = (window.DSA_REALLIFE || {})[slug] || [];
+    const list = (xs) => `<ul>${xs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+    el.classList.add("rl-grid");
+    el.innerHTML = cards.map((c) => `<article class="rl-card">
+      <header><h3>${esc(c.topic)}</h3>${c.go ? `<a class="rl-go" href="#${c.go}">Try it ↓</a>` : ""}</header>
+      <p class="rl-analogy"><span class="rl-k">Analogy</span>${esc(c.analogy)}</p>
+      <div class="rl-cols"><div><span class="rl-k">In daily life</span>${list(c.life)}</div><div><span class="rl-k">In software</span>${list(c.soft)}</div></div>
+      <p class="rl-inst"><span class="rl-k">Example with numbers</span>${esc(c.instance)}</p>
+    </article>`).join("");
+  }
+
   /* ---------- Quick check ---------- */
   function quiz(el, slug) {
     const qs = (window.DSA_QUIZZES || {})[slug] || [];
@@ -271,5 +285,5 @@ const DSA = (() => {
   const sleep = (ms) => new Promise((r) => setTimeout(r, reduced ? 0 : ms));
   const parseNums = (s) => String(s).split(/[\s,]+/).filter(Boolean).map(Number).filter((x) => Number.isFinite(x));
 
-  return { chapters, store, progress, mark, h, svg, esc, shell, glossary, codeview, stepper, barsView, quiz, reduced, sleep, parseNums, get active() { return active; } };
+  return { reallife, chapters, store, progress, mark, h, svg, esc, shell, glossary, codeview, stepper, barsView, quiz, reduced, sleep, parseNums, get active() { return active; } };
 })();

@@ -149,6 +149,14 @@ main.ex { max-width: 980px; margin: 0 auto; padding-inline: 20px; padding-block:
   <p class="lesson-goal">Goal: insert and delete a <span data-term="node">node</span> by changing <span data-term="pointer">pointers</span>. Keep every node reachable from <span data-term="head">head</span>.</p>
 </header>
 
+<section aria-labelledby="h-real">
+  <span class="ex-eyebrow">Real life first</span>
+  <h2 id="h-real">Analogies, uses and examples</h2>
+  <p class="panel-note">Read the analogy, then press <strong>Try it ↓</strong> to see the same idea in the widget.</p>
+  <div id="reallife"></div>
+</section>
+
+
 <section class="widget" aria-labelledby="h-ops">
   <span class="ex-eyebrow">Sorted list · insertSorted and deleteNode</span>
   <h2 id="h-ops">Walk with prev and cur</h2>
@@ -228,7 +236,7 @@ main.ex { max-width: 980px; margin: 0 auto; padding-inline: 20px; padding-block:
   </div>
 </section>
 <section aria-labelledby="h-quiz"><span class="ex-eyebrow">Quick check</span><h2 id="h-quiz">Past-test style questions</h2><div id="quiz"></div></section>
-<footer class="ex-muted">Rendered from model.md · source: study/08-linked-lists.md</footer>
+<footer class="ex-muted">Rendered from model.md · real-life cards extend the Gemini study notes · source: study/08-linked-lists.md</footer>
 </main>
 <script type="application/json" id="explainer-model">{"sorted_list": [2, 5, 8, 12], "surgery_list": [7, 5, 3], "surgery_insert": 6, "shifter_n": 8}</script>
 <script id="explainer-toolkit-js">
@@ -424,6 +432,7 @@ const Explainer = (() => {
 </script>
 <script src="../../data/glossary.js"></script>
 <script src="../../data/quizzes.js"></script>
+<script src="../../data/reallife.js"></script>
 <script src="../../core/core.js"></script>
 <script>
 DSA.shell("08-linked-list");
@@ -678,6 +687,7 @@ function drawType(t) {
 typesEl.addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b) drawType(b.dataset.t); });
 drawType("singly");
 
+DSA.reallife(document.getElementById("reallife"), "08-linked-list");
 DSA.quiz(document.getElementById("quiz"), "08-linked-list");
 </script>
 </body>

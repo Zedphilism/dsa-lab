@@ -157,6 +157,14 @@ main.ex { max-width: 980px; margin: 0 auto; padding-inline: 20px; padding-block:
   <p class="lesson-goal">Goal: read a file through a <span data-term="stream">stream</span>. Move the <span data-term="cursor">cursor</span> with <code>seekg</code>.</p>
 </header>
 
+<section aria-labelledby="h-real">
+  <span class="ex-eyebrow">Real life first</span>
+  <h2 id="h-real">Analogies, uses and examples</h2>
+  <p class="panel-note">Read the analogy, then press <strong>Try it ↓</strong> to see the same idea in the widget.</p>
+  <div id="reallife"></div>
+</section>
+
+
 <section class="widget" aria-labelledby="h-tape">
   <span class="ex-eyebrow">Cursor tape</span>
   <h2 id="h-tape">A file is a tape of bytes</h2>
@@ -232,7 +240,7 @@ while (getline(in, name, ',') &amp;&amp; (in &gt;&gt; score)) {
   </div>
 </section>
 <section aria-labelledby="h-quiz"><span class="ex-eyebrow">Quick check</span><h2 id="h-quiz">Past-test style questions</h2><div id="quiz"></div></section>
-<footer class="ex-muted">Rendered from model.md · source: study/03-file-operations.md</footer>
+<footer class="ex-muted">Rendered from model.md · real-life cards extend the Gemini study notes · source: study/03-file-operations.md</footer>
 </main>
 <script type="application/json" id="explainer-model">{"text": "Data Structure and Algorithm", "size": 28, "target": 19, "offset_end": -9, "int_value": 65}</script>
 <script id="explainer-toolkit-js">
@@ -428,6 +436,7 @@ const Explainer = (() => {
 </script>
 <script src="../../data/glossary.js"></script>
 <script src="../../data/quizzes.js"></script>
+<script src="../../data/reallife.js"></script>
 <script src="../../core/core.js"></script>
 <script>
 DSA.shell("03-files");
@@ -535,6 +544,7 @@ function drawBin() {
 }
 document.getElementById("ival").addEventListener("input", drawBin); drawBin();
 
+DSA.reallife(document.getElementById("reallife"), "03-files");
 DSA.quiz(document.getElementById("quiz"), "03-files");
 </script>
 </body>
