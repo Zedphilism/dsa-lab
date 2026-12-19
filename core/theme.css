@@ -135,3 +135,6 @@ body.dsa main.ex { min-width: 0; }
 .rl-cols ul { margin: 0; padding-left: 18px; font-size: .92rem; display: grid; gap: 4px; }
 .rl-inst { background: rgba(131,193,103,.08); border: 1px solid rgba(131,193,103,.45); border-radius: 8px; padding: 8px 10px; font-size: .95rem; }
 .rl-inst .rl-k { color: var(--green); }
+#dsa-nav a.ch.mock { margin-top: 10px; border: 1px dashed var(--rule); }
+#dsa-nav a.ch.mock .n { color: var(--gold); }
+@media (max-width: 860px) { #dsa-nav a.ch.mock { grid-auto-flow: column; justify-content: start; margin-top: 6px; } #dsa-nav a.ch.mock .t { display: inline; } }

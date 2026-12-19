@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock test 1 — DSA Lab</title>
+<meta name="claude:search" content="A full practice test for a data structures and algorithms course in C++. Part A is a 20-question quiz with instant feedback and analogies. Part B has five structured questions with model answers. Part C is a doubly linked list lab test with a starter program and model answer.">
+<link rel="stylesheet" href="../core/theme.css">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 var(--body); }
+main.ex { max-width: 980px; margin: 0 auto; padding: 28px 20px 80px; display: grid; gap: 28px; align-content: start; }
+.ex h1 { font: 500 clamp(2rem, 5vw, 2.8rem)/1.05 var(--serif); margin: 0; }
+.ex h2 { font: 500 1.5rem var(--serif); margin: 0; }
+.ex h3 { font: 500 1.2rem var(--serif); margin: 0; }
+.ex h4 { font: 500 1.05rem var(--serif); margin: 6px 0 0; color: var(--blue); }
+.ex p { margin: 0; max-width: 75ch; }
+.ex a { color: var(--blue); }
+.ex code { font: .88em var(--mono); background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+.ex button { font: 500 .85rem var(--mono); color: var(--fg); background: transparent; border: 1px solid var(--rule); border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+.ex button:hover:not(:disabled) { border-color: var(--blue); }
+.ex button:disabled { opacity: .4; cursor: default; }
+.ex button:focus-visible, .ex textarea:focus-visible, .ex input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.eyebrow { font: 500 .75rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ex section { display: grid; gap: 16px; }
+.lead { font: 1.12rem var(--serif); color: var(--muted); }
+
+/* tabs and summary */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--rule); padding-bottom: 10px; }
+.tabs button[aria-selected="true"] { background: var(--blue); color: #08121a; border-color: var(--blue); }
+.summary { display: flex; flex-wrap: wrap; gap: 8px; }
+.summary .var { font: .82rem var(--mono); }
+.timer { font: 500 .85rem var(--mono); }
+.timer.late { color: var(--red); border-color: var(--red); }
+.bar-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+
+/* Part A */
+.dots { display: flex; flex-wrap: wrap; gap: 6px; }
+.dots button { width: 34px; height: 34px; padding: 0; font: .8rem var(--mono); border-radius: 50%; }
+.dots button.cur { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue) inset; }
+.dots button.done { background: var(--surface-2); }
+.dots button.right { background: rgba(131,193,103,.25); border-color: var(--green); }
+.dots button.wrong { background: rgba(252,98,85,.22); border-color: var(--red); }
+.mq-card { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 18px 20px; display: grid; gap: 14px; }
+.mq-q { font: 1.2rem/1.5 var(--serif); }
+.opts { display: grid; gap: 8px; }
+.opts button { text-align: left; font: .98rem/1.45 var(--body); padding: 10px 14px; display: grid; grid-template-columns: 28px 1fr; gap: 8px; align-items: baseline; background: var(--bg); }
+.opts button b { font: 600 .9rem var(--mono); color: var(--blue); }
+.opts button.picked { border-color: var(--blue); background: var(--surface-2); }
+.opts button.right { border-color: var(--green); background: rgba(131,193,103,.14); }
+.opts button.wrong { border-color: var(--red); background: rgba(252,98,85,.12); }
+.opts button:disabled { opacity: 1; cursor: default; }
+.fb { display: grid; gap: 8px; }
+.fb .life { border-left: 3px solid var(--gold); padding-left: 10px; font: 1rem/1.5 var(--serif); }
+.fb .k { display: block; font: 500 .7rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.results { display: grid; gap: 12px; }
+.results .big { font: 500 2.4rem var(--serif); }
+.chap-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* code */
+pre.code { margin: 0; background: #0a0d17; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 0; overflow-x: auto; font: .84rem/1.55 var(--mono); counter-reset: ln; }
+pre.code .l { display: block; padding: 0 14px; white-space: pre; }
+pre.code.num .l { padding-left: 46px; position: relative; }
+pre.code.num .l::before { counter-increment: ln; content: counter(ln); position: absolute; left: 0; width: 32px; text-align: right; color: #4a5470; }
+pre.fig { color: #cfd6e4; }
+
+/* Parts B and C */
+.qcard { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 18px 20px; display: grid; gap: 12px; }
+.qcard > header { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.qcard .marks { font: 500 .85rem var(--mono); color: var(--gold); }
+.md { display: grid; gap: 10px; min-width: 0; }
+.md ul, .md ol { margin: 0; padding-left: 22px; display: grid; gap: 4px; }
+.md hr { border: 0; border-top: 1px solid var(--rule); width: 100%; }
+.md table { border-collapse: collapse; font: .85rem var(--mono); display: block; max-width: 100%; overflow-x: auto; }
+.md th, .md td { border: 1px solid var(--rule); padding: 5px 10px; text-align: left; vertical-align: top; }
+.md th { color: var(--muted); font-weight: 500; }
+.md p.analogy { border-left: 3px solid var(--gold); padding-left: 10px; font-family: var(--serif); font-size: 1.05rem; }
+.ex textarea { width: 100%; min-height: 110px; resize: vertical; font: .85rem/1.5 var(--mono); color: var(--fg); background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; padding: 10px; }
+.ex input[type=number] { width: 5.5em; font: .9rem var(--mono); color: var(--fg); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 8px; }
+.answer { border: 1px solid var(--green); background: rgba(131,193,103,.05); border-radius: 10px; padding: 14px 16px; }
+.answer > .eyebrow { color: var(--green); display: block; margin-bottom: 8px; }
+.selfmark { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font: .85rem var(--mono); color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.hint { font-size: .9rem; color: var(--muted); }
+@media (max-width: 560px) { .mq-card, .qcard { padding: 14px; } .mq-q { font-size: 1.08rem; } }
+</style>
+</head>
+<body>
+<main class="ex">
+<header style="display:grid;gap:10px">
+  <span class="eyebrow">Practice paper · original questions in the style of past tests</span>
+  <h1>Mock test 1</h1>
+  <p class="lead">Chapters 1, 2, 4, 5, 6 and 7, plus a lab test. Part A gives you feedback on each answer. Parts B and C hide the model answer until you ask for it.</p>
+  <div class="summary" id="summary" aria-live="polite"></div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Test parts">
+  <button type="button" role="tab" id="tab-A" aria-controls="part-A" data-part="A">Part A · 20 MCQ</button>
+  <button type="button" role="tab" id="tab-B" aria-controls="part-B" data-part="B">Part B · Structured</button>
+  <button type="button" role="tab" id="tab-C" aria-controls="part-C" data-part="C">Part C · Lab test</button>
+</nav>
+
+<section id="part-A" role="tabpanel" aria-labelledby="tab-A">
+  <div class="bar-row">
+    <div class="row" role="group" aria-label="Mode">
+      <button type="button" data-mode="practice">Practice: feedback now</button>
+      <button type="button" data-mode="exam">Exam: feedback at the end</button>
+    </div>
+    <button type="button" class="timer" data-timer="25">Start 25:00 timer</button>
+  </div>
+  <div class="dots" id="dots" aria-label="Questions"></div>
+  <article class="mq-card" id="card" aria-live="polite"></article>
+  <div class="results" id="results" hidden></div>
+  <p class="hint">Keys: <kbd>1</kbd>–<kbd>4</kbd> or <kbd>A</kbd>–<kbd>D</kbd> pick, <kbd>←</kbd> <kbd>→</kbd> move. Your answers are saved in this browser.</p>
+</section>
+
+<section id="part-B" role="tabpanel" aria-labelledby="tab-B" hidden>
+  <div class="bar-row">
+    <p class="hint">Write your working in the box. Then show the model answer and give yourself marks.</p>
+    <button type="button" class="timer" data-timer="95">Start 95:00 timer</button>
+  </div>
+  <div id="partB" style="display:grid;gap:18px"></div>
+</section>
+
+<section id="part-C" role="tabpanel" aria-labelledby="tab-C" hidden>
+  <div class="bar-row">
+    <div class="row">
+      <button type="button" id="copyStarter">Copy Program 1</button>
+      <button type="button" id="dlStarter">Download starter .cpp</button>
+    </div>
+    <button type="button" class="timer" data-timer="60">Start 60:00 timer</button>
+  </div>
+  <p class="hint">Write the program in your own IDE. Check its output against Figure 8, then mark each task with the model answer.</p>
+  <article class="qcard"><div class="md" id="labQ"></div></article>
+  <h2>Model answer, task by task</h2>
+  <div id="labA" style="display:grid;gap:14px"></div>
+  <div class="row"><button type="button" id="dlModel">Download full model answer .cpp</button></div>
+</section>
+
+<footer class="hint">Every answer was checked by running the code. The lab model answer compiles with no warnings, and its output matches Figure 8.</footer>
+</main>
+
+<script src="../data/glossary.js"></script>
+<script src="../data/quizzes.js"></script>
+<script src="../data/mock1-a.js"></script>
+<script src="../data/mock1-bc.js"></script>
+<script src="../core/core.js"></script>
+<script>
+DSA.shell("mock-test", "../");
+const A = window.DSA_MOCK1_A, BC = window.DSA_MOCK1_BC, esc = DSA.esc, store = DSA.store;
+const LETTERS = "ABCD";
+
+/* ---------- tiny markdown renderer (headings, lists, tables, code, emphasis) ---------- */
+function inline(s) {
+  const codes = [];
+  s = s.replace(/`([^`]+)`/g, (m, c) => `\u0001${codes.push(c) - 1}\u0001`);
+  return esc(s).replace(/\*\*([^*]+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\*)/g, "$1<em>$2</em>")
+    .replace(/\u0001(\d+)\u0001/g, (m, n) => `<code>${esc(codes[+n])}</code>`);
+}
+function codeBlock(code, lang) {
+  const lines = code.replace(/\n$/, "").split("\n");
+  const body = lines.map((l) => `<span class="l">${lang === "cpp" ? DSA.highlightLine(l) : esc(l)}</span>`).join("");
+  return `<pre class="code${lang === "cpp" ? "" : " fig"}">${body || " "}</pre>`;
+}
+function md(src) {
+  const L = src.split("\n"); let out = "", i = 0;
+  const cells = (row) => row.replace(/\\\|/g, "\u0000").trim().replace(/^\||\|$/g, "").split("|").map((c) => inline(c.trim().replace(/\u0000/g, "|")));
+  while (i < L.length) {
+    const line = L[i];
+    if (/^```/.test(line)) {
+      const lang = line.slice(3).trim(); const buf = []; i++;
+      while (i < L.length && !/^```/.test(L[i])) buf.push(L[i++]);
+      i++; out += codeBlock(buf.join("\n"), lang); continue;
+    }
+    if (/^\s*\|/.test(line)) {
+      const rows = []; while (i < L.length && /^\s*\|/.test(L[i])) rows.push(L[i++]);
+      const head = cells(rows[0]), body = rows.slice(2).map(cells);
+      out += `<table><thead><tr>${head.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+      continue;
+    }
+    if (/^\s*([-*]|\d+\.) /.test(line)) {
+      const ordered = /^\s*\d+\. /.test(line); let html = "";
+      while (i < L.length && /^\s*([-*]|\d+\.) /.test(L[i])) {
+        const ind = L[i].match(/^\s*/)[0].length, text = L[i].replace(/^\s*([-*]|\d+\.) /, "");
+        if (ind > 0) { const sub = []; while (i < L.length && /^\s+([-*]|\d+\.) /.test(L[i])) sub.push(`<li>${inline(L[i++].replace(/^\s*([-*]|\d+\.) /, ""))}</li>`); html = html.replace(/<\/li>$/, `<ul>${sub.join("")}</ul></li>`); continue; }
+        html += `<li>${inline(text)}</li>`; i++;
+      }
+      out += ordered ? `<ol>${html}</ol>` : `<ul>${html}</ul>`; continue;
+    }
+    if (/^#{3,4} /.test(line)) { out += `<h4>${inline(line.replace(/^#+ /, ""))}</h4>`; i++; continue; }
+    if (/^---\s*$/.test(line)) { out += "<hr>"; i++; continue; }
+    if (!line.trim()) { i++; continue; }
+    const para = []; while (i < L.length && L[i].trim() && !/^(```|\s*\||\s*([-*]|\d+\.) |#{3,4} |---\s*$)/.test(L[i])) para.push(L[i++]);
+    const html = inline(para.join(" "));
+    out += `<p${/^<em>Analogy:<\/em>/.test(html) ? ' class="analogy"' : ""}>${html}</p>`;
+  }
+  return out;
+}
+
+/* ---------- tabs, timers, summary ---------- */
+const tabs = [...document.querySelectorAll("[role=tab]")];
+function showPart(p) {
+  tabs.forEach((t) => { const on = t.dataset.part === p; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; document.getElementById("part-" + t.dataset.part).hidden = !on; });
+  history.replaceState(null, "", "#" + p);
+}
+tabs.forEach((t) => t.addEventListener("click", () => showPart(t.dataset.part)));
+showPart(/^#[ABC]$/.test(location.hash) ? location.hash[1] : "A");
+
+document.querySelectorAll("[data-timer]").forEach((btn) => {
+  let left = 0, id = null; const mins = +btn.dataset.timer;
+  const fmt = (s) => `${String(Math.floor(Math.abs(s) / 60)).padStart(2, "0")}:${String(Math.abs(s) % 60).padStart(2, "0")}`;
+  btn.addEventListener("click", () => {
+    if (id) { clearInterval(id); id = null; btn.classList.remove("late"); btn.textContent = `Start ${mins}:00 timer`; return; }
+    left = mins * 60; btn.textContent = `${fmt(left)} left · stop`;
+    id = setInterval(() => { left--; btn.classList.toggle("late", left < 0); btn.textContent = left >= 0 ? `${fmt(left)} left · stop` : `Over by ${fmt(left)} · stop`; }, 1000);
+  });
+});
+
+function summary() {
+  const a = stA(), sA = Object.entries(a.ans).filter(([i, j]) => A[i].answer === j).length;
+  const sB = BC.B.reduce((t, q, i) => t + (+store.get(`dsa:mock1:B${i}:mark`, "") || 0), 0);
+  const sC = BC.C.tasks.reduce((t, q, i) => t + (q.marks ? (+store.get(`dsa:mock1:C${i}:mark`, "") || 0) : 0), 0);
+  const showA = a.mode === "practice" || a.finished;
+  document.getElementById("summary").innerHTML =
+    `<span class="var"><b>Part A</b>${showA ? sA : "?"} / 20 · ${Object.keys(a.ans).length} answered</span>` +
+    `<span class="var"><b>Part B</b>${sB} / 80 (self-marked)</span><span class="var"><b>Part C</b>${sC} / 40 (self-marked)</span>` +
+    `<span class="var counter"><b>Total</b>${(showA ? sA : 0) + sB + sC} / 140</span>`;
+}
+
+/* ---------- Part A ---------- */
+const KEY = "dsa:mock1:A";
+const stA = () => store.get(KEY, { mode: "practice", ans: {}, cur: 0, finished: false });
+let S = stA();
+const save = () => { store.set(KEY, S); summary(); };
+const reveal = (i) => S.mode === "practice" ? S.ans[i] !== undefined : S.finished;
+
+function renderDots() {
+  document.getElementById("dots").innerHTML = A.map((q, i) => {
+    const picked = S.ans[i] !== undefined, show = picked && reveal(i);
+    const cls = [i === S.cur ? "cur" : "", picked ? "done" : "", show ? (S.ans[i] === q.answer ? "right" : "wrong") : ""].join(" ");
+    return `<button type="button" class="${cls}" data-go="${i}" aria-label="Question ${i + 1}${picked ? ", answered" : ""}"${i === S.cur ? ' aria-current="step"' : ""}>${i + 1}</button>`;
+  }).join("");
+}
+function renderCard() {
+  const q = A[S.cur], pick = S.ans[S.cur], show = pick !== undefined && reveal(S.cur);
+  const locked = show || (S.mode === "exam" && S.finished);
+  const ok = pick === q.answer;
+  const opts = q.choices.map((c, j) => {
+    let cls = "";
+    if (show) cls = j === q.answer ? "right" : j === pick ? "wrong" : "";
+    else if (j === pick) cls = "picked";
+    return `<button type="button" class="${cls}" data-pick="${j}" role="radio" aria-checked="${j === pick}"${locked ? " disabled" : ""}><b>${LETTERS[j]}.</b><span>${esc(c)}</span></button>`;
+  }).join("");
+  const fb = show ? `<div class="fb ${ok ? "okbox" : "errbox"}"><p><strong>${ok ? "Correct." : `Not quite. The answer is ${LETTERS[q.answer]}.`}</strong> ${q.why}</p>
+      <p class="life"><span class="k">Real life</span>${esc(q.life)}</p></div>` : "";
+  const last = S.cur === A.length - 1;
+  const answered = Object.keys(S.ans).length;
+  const finishBtn = S.mode === "exam" && !S.finished ? `<button type="button" class="primary" data-finish>Finish and mark (${answered}/20 answered)</button>` : "";
+  document.getElementById("card").innerHTML = `<span class="eyebrow">Question ${S.cur + 1} of ${A.length} · Chapter ${q.ch}</span>
+    <p class="mq-q">${q.q}</p>${q.code ? codeBlock(q.code, "cpp").replace('class="code"', 'class="code num"') : ""}
+    <div class="opts" role="radiogroup" aria-label="Choices">${opts}</div>${fb}
+    <div class="row"><button type="button" data-step="-1"${S.cur === 0 ? " disabled" : ""}>◀ Previous</button>
+    <button type="button" data-step="1"${last ? " disabled" : ""} class="${show || (S.mode === "exam" && pick !== undefined) ? "primary" : ""}">Next ▶</button>
+    ${(S.mode === "practice" && answered === A.length) || S.finished ? '<button type="button" class="primary" data-results>See results</button>' : ""}${finishBtn}</div>`;
+}
+function renderResults(force) {
+  const box = document.getElementById("results");
+  const done = S.mode === "practice" ? Object.keys(S.ans).length === A.length : S.finished;
+  if (!done) { box.hidden = true; return; }
+  if (!force && box.hidden) return;
+  const score = A.filter((q, i) => S.ans[i] === q.answer).length;
+  DSA.mark("mock-test", { quiz: { score, total: A.length } });
+  const byCh = {};
+  A.forEach((q, i) => { byCh[q.ch] = byCh[q.ch] || [0, 0]; byCh[q.ch][1]++; if (S.ans[i] === q.answer) byCh[q.ch][0]++; });
+  const names = Object.fromEntries(DSA.chapters.map((c) => [c.n, c.title]));
+  const wrong = A.map((q, i) => i).filter((i) => S.ans[i] !== A[i].answer);
+  box.hidden = false;
+  box.innerHTML = `<h2>Part A result</h2><p class="big">${score} / ${A.length}</p>
+    <div class="chap-row">${Object.entries(byCh).map(([c, [r, t]]) => `<span class="var" style="border-color:${r === t ? "var(--green)" : r / t >= .5 ? "var(--gold)" : "var(--red)"}"><b>${c}</b>${esc(names[c] || "")}: ${r}/${t}</span>`).join("")}</div>
+    ${wrong.length ? `<p>Review these: ${wrong.map((i) => `<button type="button" data-go="${i}">Q${i + 1}</button>`).join(" ")}</p>` : `<p class="okbox">Full marks. Try Part B next.</p>`}
+    <div class="row">${wrong.length ? '<button type="button" class="primary" data-retry>Retry the wrong ones</button>' : ""}<button type="button" data-restart>Start again</button></div>`;
+}
+function renderA() {
+  document.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === S.mode));
+  renderDots(); renderCard(); renderResults(); summary();
+}
+function pick(j) {
+  if (reveal(S.cur) && S.mode === "practice") return;
+  if (S.mode === "exam" && S.finished) return;
+  S.ans[S.cur] = j; save(); renderA();
+  if (S.mode === "practice" && Object.keys(S.ans).length === A.length) renderResults(true);
+}
+document.getElementById("part-A").addEventListener("click", (e) => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.pick !== undefined) pick(+t.dataset.pick);
+  else if (t.dataset.step) { S.cur = Math.max(0, Math.min(A.length - 1, S.cur + +t.dataset.step)); save(); renderA(); }
+  else if (t.dataset.go !== undefined) { S.cur = +t.dataset.go; save(); renderA(); document.getElementById("card").scrollIntoView({ block: "nearest" }); }
+  else if (t.dataset.mode) { if (S.mode !== t.dataset.mode) { S = { mode: t.dataset.mode, ans: {}, cur: 0, finished: false }; document.getElementById("results").hidden = true; save(); renderA(); } }
+  else if (t.hasAttribute("data-finish")) { S.finished = true; save(); renderA(); renderResults(true); document.getElementById("results").scrollIntoView({ block: "start" }); }
+  else if (t.hasAttribute("data-results")) { renderResults(true); document.getElementById("results").scrollIntoView({ block: "start" }); }
+  else if (t.hasAttribute("data-retry")) { const w = A.map((q, i) => i).filter((i) => S.ans[i] !== A[i].answer); w.forEach((i) => delete S.ans[i]); S.cur = w[0]; S.finished = false; document.getElementById("results").hidden = true; save(); renderA(); }
+  else if (t.hasAttribute("data-restart")) { S = { mode: S.mode, ans: {}, cur: 0, finished: false }; document.getElementById("results").hidden = true; save(); renderA(); }
+});
+document.addEventListener("keydown", (e) => {
+  if (document.getElementById("part-A").hidden || e.target.matches("textarea, input") || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toUpperCase(), idx = "1234".indexOf(k) >= 0 ? "1234".indexOf(k) : LETTERS.indexOf(k);
+  if (idx >= 0 && k.length === 1) { pick(idx); e.preventDefault(); }
+  else if (e.key === "ArrowRight" && S.cur < A.length - 1) { S.cur++; save(); renderA(); }
+  else if (e.key === "ArrowLeft" && S.cur > 0) { S.cur--; save(); renderA(); }
+});
+renderA();
+
+/* ---------- Parts B and C ---------- */
+function answerCard(prefix, i, title, marks, qmd, amd) {
+  const work = qmd !== null ? `<label class="hint" for="${prefix}${i}-w">Your working</label><textarea id="${prefix}${i}-w" data-save="dsa:mock1:${prefix}${i}:work" placeholder="Write your answer here. It is saved in this browser."></textarea>` : "";
+  const mark = marks ? `<div class="selfmark"><label for="${prefix}${i}-m">Marks you give yourself</label><input type="number" id="${prefix}${i}-m" min="0" max="${marks}" step="0.5" data-save="dsa:mock1:${prefix}${i}:mark"> / ${marks}</div>` : "";
+  return `<article class="qcard"><header><h3>${esc(title)}</h3>${marks ? `<span class="marks">[${marks} marks]</span>` : ""}</header>
+    ${qmd !== null ? `<div class="md">${md(qmd)}</div>` : ""}${work}
+    <div class="row"><button type="button" data-show aria-expanded="false">Show model answer</button></div>
+    <div class="answer" hidden><span class="eyebrow">Model answer</span><div class="md">${md(amd)}</div></div>${mark}</article>`;
+}
+document.getElementById("partB").innerHTML = BC.B.map((q, i) => answerCard("B", i, `Question ${i + 1} — ${q.title}`, q.marks, q.q, q.a)).join("");
+document.getElementById("labQ").innerHTML = md(BC.C.q);
+document.getElementById("labA").innerHTML = BC.C.tasks.map((t, i) => answerCard("C", i, t.title, t.marks, null, t.a)).join("");
+
+document.querySelectorAll("[data-save]").forEach((el) => {
+  el.value = store.get(el.dataset.save, "");
+  el.addEventListener("input", () => {
+    if (el.type === "number" && el.value !== "") el.value = Math.max(0, Math.min(+el.max, +el.value));
+    store.set(el.dataset.save, el.value); summary();
+  });
+});
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-show]"); if (!b) return;
+  const ans = b.closest(".qcard").querySelector(".answer"), open = ans.hidden;
+  ans.hidden = !open; b.setAttribute("aria-expanded", open); b.textContent = open ? "Hide model answer" : "Show model answer";
+});
+function download(name, text) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: "text/plain" })); a.download = name;
+  document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+document.getElementById("dlStarter").addEventListener("click", () => download("Program1_starter.cpp", BC.C.starter));
+document.getElementById("dlModel").addEventListener("click", () => download("lab_model_answer.cpp", BC.C.model));
+document.getElementById("copyStarter").addEventListener("click", async (e) => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(BC.C.starter); b.textContent = "Copied ✓"; }
+  catch { b.textContent = "Copy blocked: use Download"; }
+  setTimeout(() => (b.textContent = "Copy Program 1"), 1800);
+});
+summary();
+</script>
+</body>
+</html>

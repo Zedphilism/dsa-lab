@@ -56,7 +56,7 @@ const DSA = (() => {
         const done = q ? `<span class="done" title="Quick check score">${q.score}/${q.total}</span>` : "";
         return `<li><a class="ch" href="${base}explainers/${c.slug}/index.html"${c.slug === slug ? ' aria-current="page"' : ""}><span class="n">${c.n}</span><span class="t">${c.title}</span>${done}</a></li>`;
       })
-      .join("")}</ol><p class="hint">Lessons follow the course chapters, 01 to 08.<br><br>Keys: <kbd>←</kbd> <kbd>→</kbd> step, <kbd>Space</kbd> play.</p>`;
+      .join("")}</ol><a class="ch mock" href="${base}mock-test/index.html"${slug === "mock-test" ? ' aria-current="page"' : ""}><span class="n">✎</span><span class="t">Mock test</span>${p["mock-test"] && p["mock-test"].quiz ? `<span class="done" title="Part A score">${p["mock-test"].quiz.score}/${p["mock-test"].quiz.total}</span>` : ""}</a><p class="hint">Lessons follow the course chapters, 01 to 08.<br><br>Keys: <kbd>←</kbd> <kbd>→</kbd> step, <kbd>Space</kbd> play.</p>`;
     document.body.prepend(nav);
     if (slug) mark(slug, { visited: true });
     glossary(document);
@@ -285,5 +285,5 @@ const DSA = (() => {
   const sleep = (ms) => new Promise((r) => setTimeout(r, reduced ? 0 : ms));
   const parseNums = (s) => String(s).split(/[\s,]+/).filter(Boolean).map(Number).filter((x) => Number.isFinite(x));
 
-  return { reallife, chapters, store, progress, mark, h, svg, esc, shell, glossary, codeview, stepper, barsView, quiz, reduced, sleep, parseNums, get active() { return active; } };
+  return { highlightLine, reallife, chapters, store, progress, mark, h, svg, esc, shell, glossary, codeview, stepper, barsView, quiz, reduced, sleep, parseNums, get active() { return active; } };
 })();
