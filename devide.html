@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>[*] Untitled1 - Dev-C++ 5.11</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#d4d0c8;font:12px Tahoma,"Segoe UI",Arial,sans-serif;color:#000;user-select:none}
+#app{display:flex;flex-direction:column;height:100vh}
+/* title bar */
+#title{background:linear-gradient(#0a246a,#a6caf0);color:#fff;font-weight:bold;padding:3px 6px;display:flex;align-items:center;gap:6px}
+#title .ic{width:14px;height:14px;background:#d33;border-radius:3px;display:inline-block;border:1px solid #fff}
+#title .sp{flex:1}
+#title b.btn{display:inline-block;width:16px;height:14px;background:#d4d0c8;color:#000;text-align:center;line-height:12px;border:1px solid;border-color:#fff #404040 #404040 #fff;font-size:10px}
+/* menu */
+#menubar{display:flex;background:#d4d0c8;border-bottom:1px solid #808080;position:relative;z-index:20}
+.mi{padding:3px 8px;cursor:default;position:relative}
+.mi.open,.mi:hover{background:#0a246a;color:#fff}
+.dd{display:none;position:absolute;left:0;top:100%;background:#d4d0c8;color:#000;border:1px solid;border-color:#fff #404040 #404040 #fff;box-shadow:2px 2px 3px rgba(0,0,0,.4);min-width:260px;padding:2px;z-index:50}
+.mi.open>.dd{display:block}
+.it{display:flex;justify-content:space-between;gap:24px;padding:3px 20px 3px 24px;white-space:nowrap;color:#000;text-decoration:none}
+.it:hover{background:#0a246a;color:#fff}
+.it.dis{color:#808080}.it.dis:hover{background:none;color:#808080}
+.it kbd{font:inherit;opacity:.85}
+.sep{height:2px;border-top:1px solid #808080;border-bottom:1px solid #fff;margin:3px 2px}
+.hd{padding:3px 8px 2px 24px;font-weight:bold;color:#0a246a}
+/* toolbars */
+.tb{display:flex;align-items:center;gap:1px;padding:2px 3px;border-bottom:1px solid #808080;border-top:1px solid #fff;flex-wrap:wrap}
+.tb button{width:24px;height:22px;border:1px solid transparent;background:none;padding:0;font:bold 11px Tahoma;cursor:default;color:#000}
+.tb button:hover{border-color:#fff #404040 #404040 #fff}
+.tb button:active{border-color:#404040 #fff #fff #404040}
+.tb .g{width:2px;height:20px;border-left:1px solid #808080;border-right:1px solid #fff;margin:0 3px}
+.tb a.tl{color:#000;text-decoration:none;padding:3px 6px;border:1px solid transparent;font-size:11px}
+.tb a.tl:hover{border-color:#fff #404040 #404040 #fff}
+.tb select{font:11px Tahoma;height:20px}
+/* main */
+#main{flex:1;display:flex;min-height:0}
+#left{width:230px;display:flex;flex-direction:column;border:1px solid;border-color:#808080 #fff #fff #808080;margin:2px}
+.tabs{display:flex;padding:2px 2px 0}
+.tab{padding:2px 9px;border:1px solid;border-color:#fff #404040 transparent #fff;background:#d4d0c8;margin-right:1px;cursor:default;position:relative;top:1px;color:#000}
+.tab.on{background:#fff;top:0;font-weight:bold}
+.tabs.bot{padding:0 2px 2px}
+.tabs.bot .tab{border-color:transparent #404040 #404040 #fff;top:-1px}
+.tabs.bot .tab.on{border-top:none}
+#tree{flex:1;background:#fff;border:1px solid #808080;margin:0 2px;overflow:auto;padding:4px;font-size:12px}
+.tn{padding:1px 2px;white-space:nowrap}
+.tn.sel{background:#0a246a;color:#fff}
+.tn.l1{margin-left:16px}.tn.l2{margin-left:32px}
+#right{flex:1;display:flex;flex-direction:column;min-width:0;margin:2px 2px 2px 0}
+#etabs{display:flex;background:#d4d0c8;padding:2px 2px 0}
+#etabs .tab{padding:2px 8px 2px 8px}
+#edwrap{flex:1;position:relative;background:#fff;border:1px solid;border-color:#808080 #fff #fff #808080;display:flex;min-height:0}
+#gutter{width:44px;background:#d4d0c8;border-right:1px solid #808080;font:13px/18px "Courier New",monospace;color:#000;text-align:right;padding:2px 6px 0 0;overflow:hidden;white-space:pre}
+#ed{position:relative;flex:1;min-width:0;overflow:hidden}
+#hl,#ta{position:absolute;inset:0;margin:0;padding:2px 4px;font:13px/18px "Courier New",monospace;white-space:pre;tab-size:4;border:0;overflow:auto}
+#hl{pointer-events:none;color:#000;overflow:hidden}
+#ta{background:transparent;color:transparent;caret-color:#000;resize:none;outline:none;user-select:text;z-index:2}
+#ta::selection{background:#316ac5;color:#fff}
+.k{font-weight:bold;color:#000}.t{color:#000080;font-weight:bold}.c{color:#008000;font-style:italic}.p{color:#800080}.s{color:#008080}.n{color:#c00000}
+.curline{background:#e8f2fe}
+#bottomWrap{height:190px;display:flex;flex-direction:column;border:1px solid;border-color:#808080 #fff #fff #808080;margin-top:2px;background:#d4d0c8}
+#bpane{flex:1;display:flex;min-height:0}
+#info{width:200px;padding:6px;overflow:auto;background:#fff;border:1px solid #808080;margin:2px;font-size:12px}
+#info h4{margin:0 0 4px;font-size:12px}
+#log{flex:1;background:#fff;border:1px solid #808080;margin:2px;overflow:auto;font:12px "Courier New",monospace;padding:4px;white-space:pre-wrap;user-select:text}
+.err{color:#c00}.ok{color:#080}
+#status{display:flex;border-top:1px solid #808080;padding:2px 2px;gap:2px;background:#d4d0c8}
+#status div{border:1px solid;border-color:#808080 #fff #fff #808080;padding:1px 6px;min-width:80px}
+#status .w{flex:1}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="title"><span class="ic"></span><span id="ttl">[*] Untitled1 - Dev-C++ 5.11</span><span class="sp"></span><b class="btn">_</b><b class="btn">□</b><b class="btn">×</b></div>
+
+  <div id="menubar">
+    <div class="mi" data-m="file">File
+      <div class="dd">
+        <a class="it" data-a="new"><span>New Source File</span><kbd>Ctrl+N</kbd></a>
+        <a class="it dis"><span>New Project...</span><kbd></kbd></a>
+        <a class="it" data-a="open"><span>Open Project or File...</span><kbd>Ctrl+O</kbd></a>
+        <div class="sep"></div>
+        <a class="it" data-a="save"><span>Save Unit</span><kbd>Ctrl+S</kbd></a>
+        <a class="it" data-a="saveas"><span>Save As...</span><kbd></kbd></a>
+        <a class="it" data-a="close"><span>Close</span><kbd>Ctrl+W</kbd></a>
+        <div class="sep"></div>
+        <div class="hd">DSA Lab Pages</div>
+        <a class="it" href="index.html"><span>DSA Lab Home</span><kbd>Alt+0</kbd></a>
+        <a class="it" data-alt="1" href="explainers/01-intro/index.html"><span>Ch1 Intro to Data Structures</span><kbd>Alt+1</kbd></a>
+        <a class="it" data-alt="2" href="explainers/02-adt/index.html"><span>Ch2A ADT &amp; C++ Classes</span><kbd>Alt+2</kbd></a>
+        <a class="it" data-alt="3" href="explainers/03-files/index.html"><span>Ch2B File Operations</span><kbd>Alt+3</kbd></a>
+        <a class="it" data-alt="4" href="explainers/04-recursion/index.html"><span>Ch3 Recursion</span><kbd>Alt+4</kbd></a>
+        <a class="it" data-alt="5" href="explainers/05-big-o/index.html"><span>Ch4 Efficiency &amp; Big O</span><kbd>Alt+5</kbd></a>
+        <a class="it" data-alt="6" href="explainers/06-simple-sort/index.html"><span>Ch5A Simple Sorting</span><kbd>Alt+6</kbd></a>
+        <a class="it" data-alt="7" href="explainers/07-adv-sort/index.html"><span>Ch5B Advanced Sorting</span><kbd>Alt+7</kbd></a>
+        <a class="it" data-alt="8" href="explainers/08-linked-list/index.html"><span>Ch7 Linked Lists</span><kbd>Alt+8</kbd></a>
+        <div class="sep"></div>
+        <div class="hd">Mock Test 1</div>
+        <a class="it" href="mock-test/index.html#A"><span>Part A · 20 MCQ</span><kbd></kbd></a>
+        <a class="it" href="mock-test/index.html#B"><span>Part B · Structured</span><kbd></kbd></a>
+        <a class="it" href="mock-test/index.html#C"><span>Part C · Lab test</span><kbd></kbd></a>
+        <div class="sep"></div>
+        <div class="hd">Insert Code Template</div>
+        <a class="it" data-t="hello"><span>Hello World</span><kbd></kbd></a>
+        <a class="it" data-t="bubble"><span>Bubble Sort</span><kbd></kbd></a>
+        <a class="it" data-t="linked"><span>Linked List</span><kbd></kbd></a>
+        <a class="it" data-t="recur"><span>Recursion (factorial, fibonacci)</span><kbd></kbd></a>
+        <div class="sep"></div>
+        <a class="it" data-a="exit"><span>Exit</span><kbd>Alt+F4</kbd></a>
+      </div>
+    </div>
+    <div class="mi" data-m="edit">Edit<div class="dd">
+      <a class="it" data-a="undo"><span>Undo</span><kbd>Ctrl+Z</kbd></a>
+      <a class="it" data-a="redo"><span>Redo</span><kbd>Ctrl+Y</kbd></a>
+      <div class="sep"></div>
+      <a class="it" data-a="selall"><span>Select All</span><kbd>Ctrl+A</kbd></a></div></div>
+    <div class="mi" data-m="search">Search<div class="dd">
+      <a class="it" data-a="goto"><span>Go to Line...</span><kbd>Ctrl+G</kbd></a></div></div>
+    <div class="mi" data-m="view">View<div class="dd">
+      <a class="it" data-a="fs"><span>Full Screen</span><kbd>Alt+Enter</kbd></a>
+      <div class="sep"></div>
+      <a class="it" data-a="fontup"><span>Increase Font</span><kbd>Ctrl+=</kbd></a>
+      <a class="it" data-a="fontdn"><span>Decrease Font</span><kbd>Ctrl+-</kbd></a></div></div>
+    <div class="mi" data-m="project">Project<div class="dd"><a class="it dis"><span>New File</span><kbd></kbd></a></div></div>
+    <div class="mi" data-m="exec">Execute<div class="dd">
+      <a class="it" data-a="compile"><span>Compile</span><kbd>F9</kbd></a>
+      <a class="it" data-a="run"><span>Run</span><kbd>F10</kbd></a>
+      <a class="it" data-a="crun"><span>Compile &amp; Run</span><kbd>F11</kbd></a>
+      <a class="it" data-a="rebuild"><span>Rebuild All</span><kbd>F12</kbd></a></div></div>
+    <div class="mi" data-m="tools">Tools<div class="dd"><a class="it dis"><span>Compiler Options...</span><kbd></kbd></a></div></div>
+    <div class="mi" data-m="cvs">CVS<div class="dd"><a class="it dis"><span>Update</span><kbd></kbd></a></div></div>
+    <div class="mi" data-m="window">Window<div class="dd"><a class="it" data-a="new"><span>New Window</span><kbd></kbd></a></div></div>
+    <div class="mi" data-m="help">Help<div class="dd"><a class="it" data-a="about"><span>About Dev-C++ (look-alike)</span><kbd></kbd></a></div></div>
+  </div>
+
+  <div class="tb">
+    <button title="New" data-a="new">&#128196;</button><button title="Open" data-a="open">&#128194;</button><button title="Save" data-a="save">&#128190;</button>
+    <span class="g"></span>
+    <button title="Undo" data-a="undo">&#8630;</button><button title="Redo" data-a="redo">&#8631;</button>
+    <span class="g"></span>
+    <button title="Compile (F9)" data-a="compile" style="color:#060">&#9881;</button>
+    <button title="Run (F10)" data-a="run" style="color:#06c">&#9654;</button>
+    <button title="Compile &amp; Run (F11)" data-a="crun" style="color:#c60">&#9654;&#9881;</button>
+    <button title="Rebuild All (F12)" data-a="rebuild" style="color:#a00">&#8635;</button>
+    <span class="g"></span>
+    <button title="Full Screen (Alt+Enter)" data-a="fs" id="fsb">&#9974;</button>
+    <a class="tl" href="mock-test/index.html#A" title="Open Mock Test 1">&#9998; Mock Test</a>
+    <a class="tl" href="index.html" title="DSA Lab home">&#8962; DSA Lab</a>
+    <span class="g"></span>
+    <select><option>TDM-GCC 4.9.2 64-bit Release</option><option>TDM-GCC 4.9.2 32-bit Debug</option></select>
+  </div>
+
+  <div id="main">
+    <div id="left">
+      <div id="tree">
+        <div class="tn">&#128193; Untitled1</div>
+      </div>
+      <div class="tabs bot"><div class="tab on">Project</div><div class="tab">Classes</div><div class="tab">Debug</div></div>
+    </div>
+    <div id="right">
+      <div id="etabs"><div class="tab on" id="etab">[*] Untitled1</div></div>
+      <div id="edwrap">
+        <div id="gutter"></div>
+        <div id="ed"><pre id="hl"></pre><textarea id="ta" spellcheck="false" wrap="off" autocapitalize="off" autocomplete="off"></textarea></div>
+      </div>
+      <div id="bottomWrap">
+        <div class="tabs"><div class="tab on">Compiler</div><div class="tab">Resources</div><div class="tab">Compile Log</div><div class="tab">Debug</div><div class="tab">Find Results</div><div class="tab">Close</div></div>
+        <div id="bpane">
+          <div id="info"><h4>Compilation results...</h4><div id="sum">- Errors: 0<br>- Warnings: 0<br>- Output Filename:<br>- Output Size:<br>- Compilation Time:</div></div>
+          <div id="log">Ready. Press F9 to compile.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="status"><div id="pos">Line: 1 Col: 1</div><div>Sel: 0</div><div>Lines: 1</div><div>Length: 0</div><div id="ins">Insert</div><div class="w" id="msg">Done parsing in 0.00 seconds</div></div>
+  <input type="file" id="file" accept=".cpp,.c,.h,.txt" style="display:none">
+</div>
+
+<script>
+const $=s=>document.querySelector(s), ta=$('#ta'), hl=$('#hl'), gut=$('#gutter');
+let fname='Untitled1', dirty=false, fs=13;
+const KW=/\b(alignas|auto|break|case|catch|class|const|continue|default|delete|do|else|enum|explicit|extern|false|for|friend|goto|if|inline|namespace|new|nullptr|operator|private|protected|public|return|sizeof|static|struct|switch|template|this|throw|true|try|typedef|union|using|virtual|while)\b/;
+const TY=/\b(int|char|short|long|float|double|bool|void|signed|unsigned|string|vector|size_t|ifstream|ofstream|fstream)\b/;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function highlight(src){
+  const re=/(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|(^[ \t]*#[^\n]*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(\b\d+\.?\d*\b)|([A-Za-z_]\w*)/gm;
+  let out='',last=0,m;
+  while((m=re.exec(src))){
+    out+=esc(src.slice(last,m.index));
+    const t=m[0];
+    if(m[1])out+='<span class="c">'+esc(t)+'</span>';
+    else if(m[2])out+='<span class="p">'+esc(t)+'</span>';
+    else if(m[3])out+='<span class="s">'+esc(t)+'</span>';
+    else if(m[4])out+='<span class="n">'+t+'</span>';
+    else if(KW.test(t)&&KW.exec(t)[0]===t)out+='<span class="k">'+t+'</span>';
+    else if(TY.test(t)&&TY.exec(t)[0]===t)out+='<span class="t">'+t+'</span>';
+    else out+=t;
+    last=re.lastIndex;
+  }
+  return out+esc(src.slice(last))+'\n';
+}
+function refresh(){
+  const v=ta.value; hl.innerHTML=highlight(v);
+  const n=v.split('\n').length; let g=''; for(let i=1;i<=n;i++)g+=i+'\n'; gut.textContent=g;
+  syncScroll(); status();
+}
+function syncScroll(){hl.scrollTop=ta.scrollTop;hl.scrollLeft=ta.scrollLeft;gut.scrollTop=ta.scrollTop}
+function status(){
+  const p=ta.selectionStart, pre=ta.value.slice(0,p).split('\n');
+  $('#pos').textContent='Line: '+pre.length+' Col: '+(pre[pre.length-1].length+1);
+  $('#status div:nth-child(2)').textContent='Sel: '+(ta.selectionEnd-ta.selectionStart);
+  $('#status div:nth-child(3)').textContent='Lines: '+ta.value.split('\n').length;
+  $('#status div:nth-child(4)').textContent='Length: '+ta.value.length;
+}
+function title(){
+  const t=(dirty?'[*] ':'')+fname; $('#ttl').textContent=t+' - Dev-C++ 5.11'; document.title=t+' - Dev-C++ 5.11';
+  $('#etab').textContent=t; $('#tree .tn').innerHTML='&#128193; '+fname.replace(/\.\w+$/,'');
+  if(!$('#tree .tn.l1')){ $('#tree').insertAdjacentHTML('beforeend','<div class="tn l1 sel" id="fn"></div>'); }
+  $('#fn').innerHTML='&#128196; '+fname;
+}
+ta.addEventListener('input',()=>{dirty=true;title();refresh()});
+ta.addEventListener('scroll',syncScroll);
+['keyup','click','select'].forEach(e=>ta.addEventListener(e,status));
+ta.addEventListener('keydown',e=>{
+  const s=ta.selectionStart,en=ta.selectionEnd,v=ta.value;
+  if(e.key==='Tab'){e.preventDefault();ins('    ');}
+  else if(e.key==='Enter'){
+    e.preventDefault();
+    const ls=v.lastIndexOf('\n',s-1)+1, ind=(v.slice(ls,s).match(/^\s*/)[0]);
+    const extra=v[s-1]==='{'?'    ':'';
+    if(v[s-1]==='{'&&v[s]==='}'){ins('\n'+ind+extra+'\n'+ind);const q=s+1+ind.length+extra.length;ta.setSelectionRange(q,q);}
+    else ins('\n'+ind+extra);
+  }
+  else if('({["\''.includes(e.key)&&s===en){
+    const pair={'(':')','{':'}','[':']','"':'"',"'":"'"}[e.key]; e.preventDefault(); ins(e.key+pair); ta.setSelectionRange(s+1,s+1);
+  }
+  else if(')}]"\''.includes(e.key)&&v[s]===e.key&&s===en){e.preventDefault();ta.setSelectionRange(s+1,s+1);}
+  else if(e.key==='Backspace'&&s===en&&{'(':')','{':'}','[':']','"':'"',"'":"'"}[v[s-1]]===v[s]&&s>0){e.preventDefault();ta.setSelectionRange(s-1,s+1);ins('');}
+  else if(e.ctrlKey&&(e.key==='='||e.key==='+')){e.preventDefault();act('fontup')}
+  else if(e.ctrlKey&&e.key==='-'){e.preventDefault();act('fontdn')}
+});
+function ins(t){ta.focus();if(!document.execCommand('insertText',false,t)){const s=ta.selectionStart;ta.setRangeText(t,s,ta.selectionEnd,'end');ta.dispatchEvent(new Event('input'))}}
+
+const T={
+hello:`#include <iostream>
+using namespace std;
+
+int main()
+{
+    cout << "Hello, DSA!" << endl;
+    return 0;
+}
+`,
+bubble:`#include <iostream>
+using namespace std;
+
+void bubbleSort(int a[], int n)
+{
+    bool swapped = true;
+    for (int pass = 1; pass < n && swapped; pass++) {
+        swapped = false;
+        for (int i = 0; i < n - pass; i++)
+            if (a[i] > a[i + 1]) {
+                int t = a[i]; a[i] = a[i + 1]; a[i + 1] = t;
+                swapped = true;
+            }
+    }
+}
+
+int main()
+{
+    int a[] = {7, 8, 3, 1, 6};
+    bubbleSort(a, 5);
+    for (int i = 0; i < 5; i++) cout << a[i] << " ";
+    return 0;
+}
+`,
+linked:`#include <iostream>
+using namespace std;
+
+struct Node { double data; Node *next; };
+
+class List {
+    Node *head;
+public:
+    List() : head(NULL) {}
+    ~List() { while (head) { Node *t = head; head = head->next; delete t; } }
+    void insertSorted(double x) {
+        Node *cur = head, *prev = NULL;
+        while (cur && x > cur->data) { prev = cur; cur = cur->next; }
+        Node *n = new Node{x, NULL};
+        if (!prev) { n->next = head; head = n; }
+        else { n->next = prev->next; prev->next = n; }
+    }
+    void display() const {
+        for (Node *c = head; c; c = c->next) cout << c->data << " ";
+        cout << endl;
+    }
+};
+
+int main()
+{
+    List l;
+    l.insertSorted(7); l.insertSorted(5); l.insertSorted(6);
+    l.display();
+    return 0;
+}
+`,
+recur:`#include <iostream>
+using namespace std;
+
+int factorial(int n)
+{
+    if (n <= 1) return 1;          // base case
+    return n * factorial(n - 1);   // recursive case
+}
+
+int fibonacci(int n)
+{
+    if (n <= 0) return 0;
+    if (n == 1) return 1;
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+int main()
+{
+    cout << factorial(5) << endl;
+    cout << fibonacci(10) << endl;
+    return 0;
+}
+`};
+
+function log(html,cls){$('#log').innerHTML=html}
+function check(){
+  const v=ta.value,errs=[],warns=[];
+  const clean=v.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\//g,'').replace(/"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/g,'""');
+  const st=[],pair={')':'(',']':'[','}':'{'};
+  clean.split('\n').forEach((ln,i)=>{for(const c of ln){
+    if('([{'.includes(c))st.push([c,i+1]);
+    else if(')]}'.includes(c)){const t=st.pop();if(!t||t[0]!==pair[c])errs.push([i+1,"expected unqualified-id before '"+c+"' token"])}}});
+  st.forEach(t=>errs.push([t[1],"unmatched '"+t[0]+"'"]));
+  if(!/\bmain\s*\(/.test(clean))errs.push([1,"undefined reference to `WinMain@16'"]);
+  if(/\bcout\b|\bcin\b|\bendl\b/.test(clean)&&!/#include\s*<iostream>/.test(v))errs.push([1,"'cout' was not declared in this scope (missing #include <iostream>)"]);
+  if(/\bcout\b|\bcin\b|\bendl\b|\bstring\b/.test(clean)&&!/using\s+namespace\s+std|std::/.test(clean))warns.push([1,"std names used without 'using namespace std;' or 'std::'"]);
+  clean.split('\n').forEach((ln,i)=>{const t=ln.trim();
+    if(/^(return\b[^;{}]*|cout\b[^;{}]*|cin\b[^;{}]*|(int|double|float|char|bool|string)\s+\w+(\s*=[^;{}]*)?)$/.test(t)&&t&&!t.endsWith(',')&&!/\)$/.test(t.replace(/\s/g,'')+'')) errs.push([i+1,"expected ';' at end of statement"])});
+  return {errs,warns};
+}
+function compile(){
+  const t0=performance.now(), {errs,warns}=check(), ms=((performance.now()-t0)/1000+0.12).toFixed(2);
+  const exe=fname.replace(/\.\w+$/,'')+'.exe';
+  let h='Compiler: TDM-GCC 4.9.2 64-bit Release\nCompiling single file...\n--------\n- Filename: '+esc(fname)+'\n- Compiler Name: TDM-GCC 4.9.2 64-bit Release\n\nProcessing C++ source file...\n--------\n- C++ Compiler: g++.exe\n\n';
+  errs.concat([]).forEach(e=>h+='<span class="err">'+esc(fname)+':'+e[0]+': error: '+esc(e[1])+'</span>\n');
+  warns.forEach(w=>h+=esc(fname)+':'+w[0]+': warning: '+esc(w[1])+'\n');
+  if(errs.length){h+='\n<span class="err">Compilation failed.</span>';$('#sum').innerHTML='- Errors: '+errs.length+'<br>- Warnings: '+warns.length+'<br>- Output Filename:<br>- Output Size:<br>- Compilation Time: '+ms+'s';}
+  else{h+='\n<span class="ok">Compilation succeeded.</span>\n(Simulation: this page checks syntax only; it does not run real g++.)';
+    $('#sum').innerHTML='- Errors: 0<br>- Warnings: '+warns.length+'<br>- Output Filename: '+exe+'<br>- Output Size: '+(ta.value.length+1790)+' bytes<br>- Compilation Time: '+ms+'s';}
+  $('#log').innerHTML=h; $('#msg').textContent=errs.length?'Compile failed':'Compile succeeded'; return !errs.length;
+}
+function run(){
+  $('#log').innerHTML+='\n\n<span class="err">Run: real execution is not possible in a browser.</span>\nTo run for real: save the file (Ctrl+S) and compile with g++ on your PC.';
+}
+function act(a){
+  closeMenus();
+  switch(a){
+    case 'new': if(!dirty||confirm('Discard changes?')){ta.value='';fname='Untitled1';dirty=false;title();refresh();} break;
+    case 'open': $('#file').click(); break;
+    case 'save': case 'saveas': {
+      let n=fname; if(a==='saveas'||!/\.\w+$/.test(n)){n=prompt('Save as:',/\.\w+$/.test(n)?n:n+'.cpp')||null;} if(!n)break;
+      fname=n;const b=new Blob([ta.value],{type:'text/plain'}),u=document.createElement('a');u.href=URL.createObjectURL(b);u.download=n;u.click();dirty=false;title();break;}
+    case 'close': act('new'); break;
+    case 'exit': window.close(); break;
+    case 'undo': ta.focus();document.execCommand('undo');break;
+    case 'redo': ta.focus();document.execCommand('redo');break;
+    case 'selall': ta.focus();ta.select();break;
+    case 'goto': {const n=+prompt('Go to line:','1');if(n>0){const l=ta.value.split('\n');let p=0;for(let i=0;i<Math.min(n-1,l.length-1);i++)p+=l[i].length+1;ta.focus();ta.setSelectionRange(p,p);ta.scrollTop=(n-1)*18;status();}break;}
+    case 'fontup': fs=Math.min(30,fs+1);applyFont();break;
+    case 'fontdn': fs=Math.max(8,fs-1);applyFont();break;
+    case 'compile': compile();break;
+    case 'run': run();break;
+    case 'crun': if(compile())run();break;
+    case 'rebuild': compile();break;
+    case 'fs': toggleFS(); break;
+    case 'about': alert('Dev-C++ look-alike for DSA study.\nSyntax-check only; not a real compiler.');break;
+  }
+}
+function toggleFS(){ if(document.fullscreenElement) document.exitFullscreen(); else if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(()=>{}); }
+document.addEventListener('fullscreenchange',()=>{const f=!!document.fullscreenElement;$('#fsb').innerHTML=f?'&#10006;':'&#9974;';$('#fsb').title=f?'Exit Full Screen (Alt+Enter)':'Full Screen (Alt+Enter)';});
+$('#title').addEventListener('dblclick',toggleFS);
+document.querySelectorAll('#title b.btn')[1].addEventListener('click',toggleFS);
+function applyFont(){document.querySelectorAll('#hl,#ta,#gutter').forEach(e=>{e.style.fontSize=fs+'px';e.style.lineHeight=Math.round(fs*1.4)+'px'});}
+/* menus */
+function closeMenus(){document.querySelectorAll('.mi.open').forEach(m=>m.classList.remove('open'))}
+let menuOn=false;
+document.querySelectorAll('.mi').forEach(m=>{
+  m.addEventListener('mousedown',e=>{if(e.target.closest('.dd'))return;const o=m.classList.contains('open');closeMenus();if(!o){m.classList.add('open');menuOn=true}else menuOn=false;e.preventDefault()});
+  m.addEventListener('mouseenter',()=>{if(document.querySelector('.mi.open')){closeMenus();m.classList.add('open')}});
+});
+document.addEventListener('mousedown',e=>{if(!e.target.closest('.mi'))closeMenus()});
+document.querySelectorAll('[data-a]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();act(el.dataset.a)}));
+document.querySelectorAll('[data-t]').forEach(el=>el.addEventListener('click',e=>{
+  e.preventDefault();closeMenus();ta.focus();ta.select();ins(T[el.dataset.t]);}));
+document.querySelectorAll('a.it[href]').forEach(a=>a.addEventListener('click',closeMenus));
+$('#file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{ta.value=r.result;fname=f.name;dirty=false;title();refresh()};r.readAsText(f);e.target.value=''});
+/* shortcuts */
+document.addEventListener('keydown',e=>{
+  const k=e.key;
+  if(k==='F9'){e.preventDefault();act('compile')}
+  else if(k==='F10'){e.preventDefault();act('run')}
+  else if(k==='F11'){e.preventDefault();act('crun')}
+  else if(k==='F12'){e.preventDefault();act('rebuild')}
+  else if(e.ctrlKey&&k.toLowerCase()==='s'){e.preventDefault();act('save')}
+  else if(e.ctrlKey&&k.toLowerCase()==='o'){e.preventDefault();act('open')}
+  else if(e.ctrlKey&&k.toLowerCase()==='g'){e.preventDefault();act('goto')}
+  else if(e.altKey&&k==='Enter'){e.preventDefault();toggleFS()}
+  else if(e.altKey&&/^[0-8]$/.test(k)){e.preventDefault();const l=k==='0'?document.querySelector('a.it[href="index.html"]'):document.querySelector('a.it[data-alt="'+k+'"]');if(l)window.open(l.href,'_blank')}
+  else if(k==='Escape')closeMenus();
+});
+document.querySelectorAll('.tabs:not(.bot) .tab, .tabs.bot .tab').forEach(t=>t.addEventListener('click',()=>{t.parentNode.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on')}));
+ta.value=T.hello; title(); refresh(); ta.focus();
+</script>
+</body>
+</html>
