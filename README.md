@@ -4,16 +4,16 @@ Interactive lessons for SCSJ2013 Data Structures and Algorithms. Each lesson let
 
 **Live site:** https://zedphilism.github.io/dsa-lab/
 
-| Step | Lesson | You can |
+| Lesson | Topic | You can |
 |---|---|---|
-| 1 | [Big O](explainers/05-big-o/index.html) | build loops and count steps, compare growth curves |
-| 2 | [Simple sorting](explainers/06-simple-sort/index.html) | step bubble / selection / insertion sort, binary search, efficiency table |
-| 3 | [Advanced sorting](explainers/07-adv-sort/index.html) | play the merge sort tree, pick quick sort pivots, race the sorts |
-| 4 | [ADT & classes](explainers/02-adt/index.html) | toggle private/public, pass by value vs reference, object lifetime |
-| 5 | [File operations](explainers/03-files/index.html) | move a cursor with `seekg`, `>>` vs `getline`, text vs binary |
-| 6 | [Linked lists](explainers/08-linked-list/index.html) | insert/delete with prev and cur, pointer surgery |
-| 7 | [Recursion](explainers/04-recursion/index.html) | call-stack stepper, stack overflow, Fibonacci call counter |
-| 8 | [Intro](explainers/01-intro/index.html) | match scenarios to structures, stack/queue sandbox |
+| 01 | [Intro](explainers/01-intro/index.html) | match scenarios to structures, stack/queue sandbox |
+| 02 | [ADT & classes](explainers/02-adt/index.html) | toggle private/public, pass by value vs reference, object lifetime |
+| 03 | [File operations](explainers/03-files/index.html) | move a cursor with `seekg`, `>>` vs `getline`, text vs binary |
+| 04 | [Recursion](explainers/04-recursion/index.html) | call-stack stepper, stack overflow, Fibonacci call counter |
+| 05 | [Big O](explainers/05-big-o/index.html) | build loops and count steps, compare growth curves |
+| 06 | [Simple sorting](explainers/06-simple-sort/index.html) | step bubble / selection / insertion sort, binary search, efficiency table |
+| 07 | [Advanced sorting](explainers/07-adv-sort/index.html) | play the merge sort tree, pick quick sort pivots, race the sorts |
+| 08 | [Linked lists](explainers/08-linked-list/index.html) | insert/delete with prev and cur, pointer surgery |
 
 Keys: `←` `→` step, `Space` play. Works offline: open `index.html` from a local copy. No build step.
 

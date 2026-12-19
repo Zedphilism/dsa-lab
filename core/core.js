@@ -9,14 +9,14 @@
  */
 const DSA = (() => {
   const chapters = [
+    { slug: "01-intro", n: "01", title: "Intro to DSA", goal: "Pick the right structure." },
+    { slug: "02-adt", n: "02", title: "ADT & classes", goal: "Hide the data. Show the operations." },
+    { slug: "03-files", n: "03", title: "File operations", goal: "Move the cursor. Read the bytes." },
+    { slug: "04-recursion", n: "04", title: "Recursion", goal: "Call down. Return up." },
     { slug: "05-big-o", n: "05", title: "Big O", goal: "Count steps. Keep the largest term." },
     { slug: "06-simple-sort", n: "06", title: "Simple sorting", goal: "Compare, swap, and count." },
     { slug: "07-adv-sort", n: "07", title: "Advanced sorting", goal: "Divide, sort, and merge." },
-    { slug: "02-adt", n: "02", title: "ADT & classes", goal: "Hide the data. Show the operations." },
-    { slug: "03-files", n: "03", title: "File operations", goal: "Move the cursor. Read the bytes." },
     { slug: "08-linked-list", n: "08", title: "Linked lists", goal: "Change pointers, not positions." },
-    { slug: "04-recursion", n: "04", title: "Recursion", goal: "Call down. Return up." },
-    { slug: "01-intro", n: "01", title: "Intro to DSA", goal: "Pick the right structure." },
   ];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -56,7 +56,7 @@ const DSA = (() => {
         const done = q ? `<span class="done" title="Quick check score">${q.score}/${q.total}</span>` : "";
         return `<li><a class="ch" href="${base}explainers/${c.slug}/index.html"${c.slug === slug ? ' aria-current="page"' : ""}><span class="n">${c.n}</span><span class="t">${c.title}</span>${done}</a></li>`;
       })
-      .join("")}</ol><p class="hint">Order follows the study plan: Big O first.<br><br>Keys: <kbd>←</kbd> <kbd>→</kbd> step, <kbd>Space</kbd> play.</p>`;
+      .join("")}</ol><p class="hint">Lessons follow the course chapters, 01 to 08.<br><br>Keys: <kbd>←</kbd> <kbd>→</kbd> step, <kbd>Space</kbd> play.</p>`;
     document.body.prepend(nav);
     if (slug) mark(slug, { visited: true });
     glossary(document);
