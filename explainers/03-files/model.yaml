@@ -1,0 +1,14 @@
+values:
+  text: "Data Structure and Algorithm"
+  size: 28
+  target: 19
+  offset_end: -9
+  int_value: 65
+
+allow: [-1, 0, 1, 2, 3, 4, 5, 9, 20, 85]
+
+require: []
+claims: []
+accept_unjustified: {}
+terms: []
+quiz: []

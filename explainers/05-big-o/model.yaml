@@ -1,0 +1,19 @@
+values:
+  doubling_n: 1024
+  doubling_iterations: 11
+  triangle_n: 8
+  triangle_sum: 36
+  table_8: {log: 3, nlog: 24, n2: 64, exp: 256}
+  table_16: {log: 4, nlog: 64, n2: 256, exp: 65536}
+
+allow: [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 32, 50, 64, 90, 100, 1000]
+
+require: []
+
+claims: []
+
+accept_unjustified: {log: "the reader learns log here as 'how many times you can halve or double'"}
+
+terms: []
+
+quiz: []

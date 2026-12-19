@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, ">
+<title>DSA Lab — interactive data structures and algorithms</title>
+<meta name="claude:search" content="Hub for an interactive data structures and algorithms course site in a dark 3Blue1Brown style. Pick one of eight lessons in study order and see your saved quick-check scores. Covers Big O, sorting, linked lists, recursion, classes and file streams in C++.">
+<link rel="stylesheet" href="core/theme.css">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 var(--body); }
+main.ex { max-width: 1100px; margin: 0 auto; padding: 32px 20px 64px; display: grid; gap: 36px; }
+.ex h1 { font: 500 clamp(2rem, 5vw, 3rem)/1.05 var(--serif); margin: 0; }
+.ex h2 { font: 500 1.5rem var(--serif); margin: 0; }
+.ex p { margin: 0; max-width: 70ch; }
+.eyebrow { font: 500 .75rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ex section { display: grid; gap: 14px; }
+.bar { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--green); width: 0; transition: width var(--dur) var(--ease); }
+.ex a { color: var(--blue); }
+.ex button { font: 500 .85rem var(--mono); color: var(--fg); background: transparent; border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+.ex code, .ex kbd { font-family: var(--mono); }
+</style>
+</head>
+<body>
+<main class="ex">
+<header style="display:grid;gap:12px">
+  <span class="eyebrow">SCSJ2013 · Data Structures and Algorithms</span>
+  <h1>DSA <span style="color:var(--blue)">Lab</span></h1>
+  <p style="font:1.15rem var(--serif);color:var(--muted)">Step through each algorithm. Watch the C++ line run beside the picture. Change the input and see what changes.</p>
+</header>
+
+<section aria-labelledby="h-prog">
+  <h2 id="h-prog">Your progress</h2>
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <p id="prog-text" class="eyebrow" style="text-transform:none;letter-spacing:0"></p>
+</section>
+
+<section aria-labelledby="h-order">
+  <h2 id="h-order">Study order</h2>
+  <p>Start with Big O. Every later lesson counts steps.</p>
+  <div class="hub-grid" id="grid"></div>
+</section>
+
+<section aria-labelledby="h-how">
+  <h2 id="h-how">How to use a lesson</h2>
+  <p>1. Read the goal under the title.</p>
+  <p>2. Press <strong>Step ▶</strong> or <kbd>→</kbd>. The yellow line in the code panel is the line that just ran.</p>
+  <p>3. Press <strong>◀ Step</strong> or <kbd>←</kbd> to go back. Press <kbd>Space</kbd> to play or pause.</p>
+  <p>4. Answer the prediction before you see the result. Then do the quick check at the end.</p>
+  <p class="eyebrow" style="text-transform:none;letter-spacing:0">Works offline from the folder. Your scores stay in this browser only.</p>
+</section>
+<section>
+  <button type="button" id="reset">Reset my progress</button>
+</section>
+</main>
+<script src="data/quizzes.js"></script>
+<script src="core/core.js"></script>
+<script>
+function draw() {
+  const p = DSA.progress();
+  let done = 0, right = 0, total = 0;
+  document.getElementById("grid").innerHTML = DSA.chapters.map((c, i) => {
+    const s = p[c.slug] || {}, q = s.quiz;
+    if (q) { done++; right += q.score; total += q.total; }
+    const st = q ? `<span class="st ok">quick check ${q.score}/${q.total}</span>` : s.visited ? `<span class="st">opened</span>` : `<span class="st">not started</span>`;
+    return `<a class="hub-card" href="explainers/${c.slug}/index.html"><span class="n">Step ${i + 1} · chapter file ${c.n}</span><h3>${c.title}</h3><span>${c.goal}</span>${st}</a>`;
+  }).join("");
+  document.getElementById("bar").style.width = `${(done / DSA.chapters.length) * 100}%`;
+  document.getElementById("prog-text").textContent = done ? `${done} of ${DSA.chapters.length} quick checks done · ${right}/${total} answers right` : `No quick checks done yet. Start with step 1.`;
+}
+document.getElementById("reset").addEventListener("click", (e) => {
+  const b = e.currentTarget;
+  if (!b.dataset.armed) { b.dataset.armed = "1"; b.textContent = "Click again to remove all saved scores and predictions"; setTimeout(() => { delete b.dataset.armed; b.textContent = "Reset my progress"; }, 4000); return; }
+  delete b.dataset.armed; b.textContent = "Reset my progress";
+  try { Object.keys(localStorage).filter((k) => k.startsWith("dsa:") || k.startsWith("explainer:")).forEach((k) => localStorage.removeItem(k)); } catch {}
+  draw();
+});
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 · File operations — DSA Lab</title>
+<meta name="claude:search" content="Interactive lesson on C++ file streams. Move a cursor along a tape of bytes with seekg and tellg, compare cin-style reads with getline, and see an int written as text and as binary bytes.">
+<style id="explainer-toolkit-css">
+/* Explainer web toolkit · inlined by `explainer sync`. Do not edit in a page; edit explainer_kit/web/explainer.css. */
+:root {
+  --bg: #F5F7FA; --surface: #FFFFFF; --fg: #13171D; --muted: #5A6372; --rule: #DDE2E9;
+  --accent: #2F5F8F; --bar: #2F5F8F; --bar-soft: #DCE7F2; --cold: #3478D4; --hot: #D9622B; --focus: #B4530F;
+  --good: #2E6B45; --bad: #B23A3A;
+  --tag-fact: #2E6B45; --tag-derived: #2F5F8F; --tag-assume: #6E4C9A; --tag-estimate: #8A5A12; --tag-loose: #9A4A2E;
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E1116; --surface: #161A21; --fg: #E5E9EF; --muted: #98A2B0; --rule: #272D36;
+  --accent: #74A6DB; --bar: #74A6DB; --bar-soft: #1F2C3B; --cold: #5D9DF0; --hot: #F0894E; --focus: #F2A65E;
+  --good: #7CC498; --bad: #F08080;
+  --tag-fact: #7CC498; --tag-derived: #74A6DB; --tag-assume: #B79BE0; --tag-estimate: #E2B25F; --tag-loose: #E59A7A;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0E1116; --surface: #161A21; --fg: #E5E9EF; --muted: #98A2B0; --rule: #272D36;
+  --accent: #74A6DB; --bar: #74A6DB; --bar-soft: #1F2C3B; --cold: #5D9DF0; --hot: #F0894E; --focus: #F2A65E;
+  --good: #7CC498; --bad: #F08080;
+  --tag-fact: #7CC498; --tag-derived: #74A6DB; --tag-assume: #B79BE0; --tag-estimate: #E2B25F; --tag-loose: #E59A7A;
+  color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 var(--body); }
+main.ex { max-width: 980px; margin: 0 auto; padding-inline: 20px; padding-block: 32px 64px; display: grid; gap: 56px; }
+.ex h1, .ex h2, .ex h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+.ex h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; }
+.ex h2 { font-size: 1.5rem; }
+.ex h3 { font-size: 1.1rem; }
+.ex p { margin: 0; max-width: 65ch; }
+.ex a { color: var(--accent); }
+.ex section, .ex header { display: grid; gap: 16px; }
+.ex code, .ex .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.ex :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ex-eyebrow, .ex .ex-eyebrow { font: 500 0.75rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.ex-lede { font-size: 1.15rem; }
+.ex-muted { color: var(--muted); }
+
+/* Panel: the instrument */
+.ex-panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 20px; display: grid; gap: 20px; min-width: 0; }
+.ex-row { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 24px; align-items: end; }
+@media (max-width: 680px) { .ex-row { grid-template-columns: minmax(0, 1fr); } }
+
+/* Slider */
+.ex-control { display: grid; gap: 8px; }
+.ex-control-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ex-value { font: 500 1.6rem/1 var(--mono); font-variant-numeric: tabular-nums; }
+.ex input[type=range] { width: 100%; appearance: none; height: 8px; border-radius: 4px; background: var(--track, linear-gradient(90deg, var(--bar-soft), var(--bar))); }
+.ex input[type=range].ex-thermal { --track: linear-gradient(90deg, var(--cold), var(--muted) 50%, var(--hot)); }
+.ex input[type=range]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); border: 2px solid var(--fg); cursor: pointer; }
+.ex input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--surface); border: 2px solid var(--fg); cursor: pointer; }
+.ex-scale { display: flex; justify-content: space-between; font: 0.75rem var(--mono); color: var(--muted); }
+.ex-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.ex button, .ex .ex-button { font: 500 0.85rem var(--mono); color: var(--fg); background: transparent; border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+.ex button:hover { border-color: var(--muted); }
+.ex button[aria-pressed="true"], .ex button.ex-primary { background: var(--fg); color: var(--surface); border-color: var(--fg); }
+.ex button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Bars */
+.ex-bars { position: relative; display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); gap: 12px; height: 240px; align-items: end;
+  border-bottom: 1px solid var(--rule); background-image: linear-gradient(var(--rule) 1px, transparent 1px); background-size: 100% 25%; }
+.ex-bar-col { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; outline: none; }
+.ex-bar { width: min(56px, 70%); background: var(--c, var(--bar)); border-radius: 4px 4px 0 0; min-height: 1px; transition: height 220ms ease; }
+.ex-bar-val { font: 500 0.85rem var(--mono); font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+.ex-bar-labels { display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); gap: 12px; text-align: center; font: 500 0.95rem var(--mono); padding-top: 6px; }
+.ex-bar-labels small { display: block; color: var(--muted); font-weight: 400; font-size: 0.75rem; }
+.ex-tip { position: absolute; z-index: 2; pointer-events: none; background: var(--fg); color: var(--surface); font: 0.78rem/1.4 var(--mono); padding: 6px 8px; border-radius: 6px; white-space: nowrap; transform: translate(-50%, -100%); }
+
+/* Readouts */
+.ex-readouts { display: grid; gap: 16px; }
+.ex-readout { display: grid; gap: 4px; }
+.ex-readout .ex-label { font: 500 0.72rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.ex-readout .ex-value { font-size: 1.25rem; }
+.ex-meter { height: 6px; background: var(--bar-soft); border-radius: 3px; overflow: hidden; }
+.ex-meter > div { height: 100%; background: var(--bar); border-radius: 3px; transition: width 220ms ease; }
+
+/* Tables and formulas */
+.ex-table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+.ex table { border-collapse: collapse; width: 100%; font: 0.9rem var(--mono); font-variant-numeric: tabular-nums; }
+.ex th, .ex td { padding: 10px 14px; text-align: right; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.ex th:first-child, .ex td:first-child { text-align: left; }
+.ex thead th { font-weight: 500; color: var(--muted); font-size: 0.78rem; }
+.ex tbody tr:last-child td { border-bottom: 0; }
+.ex-law { font: 500 clamp(1rem, 3vw, 1.35rem) var(--mono); padding: 16px 20px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; overflow-x: auto; white-space: nowrap; }
+.ex-live { color: var(--focus); }
+@media (max-width: 520px) { .ex th, .ex td { padding: 8px; } .ex table { font-size: 0.8rem; } }
+
+/* Epistemic tags */
+.ex-tag { justify-self: start; display: inline-block; font: 500 0.7rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 6px; border: 1px solid currentColor; border-radius: 4px; color: var(--muted); }
+.ex-tag.fact { color: var(--tag-fact); } .ex-tag.derived { color: var(--tag-derived); } .ex-tag.assumption { color: var(--tag-assume); }
+.ex-tag.estimate { color: var(--tag-estimate); } .ex-tag.loose { color: var(--tag-loose); }
+.ex-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.ex-card { display: grid; gap: 6px; align-content: start; padding-top: 12px; border-top: 2px solid var(--rule); min-width: 0; }
+
+/* Predict-first gate */
+.ex-predict { border: 2px solid var(--focus); border-radius: 10px; padding: 16px 20px; display: grid; gap: 12px; background: var(--surface); }
+.ex-predict .ex-predict-head { font: 500 0.75rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--focus); }
+.ex-predict form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ex-predict input[type=number], .ex-predict input[type=text] { font: 1rem var(--mono); padding: 6px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--fg); width: 10em; }
+.ex-predict label.ex-choice { display: inline-flex; gap: 6px; align-items: center; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 6px; cursor: pointer; }
+.ex-predict .ex-result { font-family: var(--mono); }
+.ex-predict .ex-result .ex-good { color: var(--good); } .ex-predict .ex-result .ex-bad { color: var(--bad); }
+.ex-gated[hidden] { display: none !important; }
+
+/* Progressive disclosure */
+.ex-levels { display: grid; gap: 12px; }
+.ex-level { border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+.ex-level > summary { cursor: pointer; padding: 14px 18px; list-style: none; display: flex; gap: 12px; align-items: baseline; }
+.ex-level > summary::-webkit-details-marker { display: none; }
+.ex-level > summary .ex-level-n { font: 500 0.72rem var(--mono); color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.ex-level > summary h3 { font-size: 1.05rem; }
+.ex-level > .ex-level-body { padding: 0 18px 18px; display: grid; gap: 12px; }
+.ex-level[open] > summary { border-bottom: 1px solid var(--rule); margin-bottom: 14px; }
+
+/* Video with predict pauses */
+.ex-video { position: relative; display: grid; gap: 10px; }
+.ex-video video { width: 100%; max-width: 100%; aspect-ratio: 16 / 9; background: #0E0E12; border-radius: 8px; display: block; }
+.ex-video .ex-overlay { position: absolute; inset: 0 0 auto 0; aspect-ratio: 16 / 9; display: grid; place-items: center; background: rgba(14, 14, 18, 0.82); border-radius: 8px; padding: 16px; }
+.ex-video .ex-overlay[hidden] { display: none; }
+.ex-video .ex-overlay .ex-predict { max-width: 520px; width: 100%; }
+.ex-chapters { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.ex-summary { display: grid; gap: 8px; padding-left: 1.2em; margin: 0; max-width: 65ch; }
+.ex footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (prefers-reduced-motion: reduce) { .ex-bar, .ex-meter > div { transition: none; } }
+</style>
+<link rel="stylesheet" href="../../core/theme.css">
+<style>
+.sel-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.reads { display: grid; gap: 10px; }
+.read { display: grid; grid-template-columns: 220px 1fr; gap: 10px; align-items: center; }
+@media (max-width: 700px) { .read { grid-template-columns: 1fr; } }
+.read code { font-size: .85rem; }
+.tok { font: .95rem var(--mono); padding: 3px 6px; border-radius: 4px; background: rgba(88,196,221,.15); border: 1px solid var(--blue); white-space: pre; }
+.left { font: .8rem var(--mono); color: var(--muted); white-space: pre; }
+.bytes { display: flex; flex-wrap: wrap; gap: 6px; }
+.byte { font: .95rem var(--mono); border: 1px solid var(--rule); border-radius: 4px; padding: 6px 8px; text-align: center; min-width: 48px; }
+.byte small { display: block; color: var(--muted); font-size: .7rem; }
+</style>
+</head>
+<body>
+<main class="ex">
+<header>
+  <span class="ex-eyebrow">Chapter 2B · Lesson 03</span>
+  <h1>Advanced file operations</h1>
+  <p class="lesson-goal">Goal: read a file through a <span data-term="stream">stream</span>. Move the <span data-term="cursor">cursor</span> with <code>seekg</code>.</p>
+</header>
+
+<section class="widget" aria-labelledby="h-tape">
+  <span class="ex-eyebrow">Cursor tape</span>
+  <h2 id="h-tape">A file is a tape of bytes</h2>
+  <div class="sel-row">
+    <code>f.seekg(</code><input type="number" id="off" value="19" style="width:7ch" aria-label="Offset"><code>,</code>
+    <select id="orig" aria-label="Origin"><option value="beg">ios::beg</option><option value="cur">ios::cur</option><option value="end">ios::end</option></select><code>);</code>
+    <button type="button" id="seek" class="primary">Run seekg</button>
+    <button type="button" id="get">f.get(ch)</button>
+    <button type="button" id="readall">read to the end</button>
+    <button type="button" id="clear">f.clear()</button>
+    <button type="button" id="treset">⟲ Reopen</button>
+  </div>
+  <div class="stage">
+    <div class="visual"><svg id="tape" viewBox="0 0 600 150" role="img" aria-label="File bytes with a cursor"></svg>
+      <div class="vars" id="tvars"></div></div>
+    <div id="tcode"></div>
+  </div>
+  <div class="caption" id="tcap" aria-live="polite"></div>
+</section>
+
+<section aria-labelledby="h-predict">
+  <span class="ex-eyebrow">Predict first</span>
+  <h2 id="h-predict">From Test 1 (2022)</h2>
+  <div id="predict-1"></div>
+  <div data-after="predict-1" class="okbox"><p>The file has 28 bytes, so <code>ios::end</code> is position 28. Count 9 back: 28 − 9 = 19. Byte 19 is <strong>A</strong>, the first letter of "Algorithm". Set the offset to −9 and the origin to <code>ios::end</code> above to check.</p></div>
+</section>
+
+<section class="widget" aria-labelledby="h-split">
+  <span class="ex-eyebrow">&gt;&gt; vs getline</span>
+  <h2 id="h-split">What does one read take?</h2>
+  <div class="sel-row"><label>a line in the file <input type="text" id="line" value="Aina Ali,85" aria-label="Line of text" style="min-width:24ch"></label></div>
+  <div class="stage">
+    <div class="reads" id="reads"></div>
+    <div id="scode"></div>
+  </div>
+</section>
+
+<section class="widget" aria-labelledby="h-bin">
+  <span class="ex-eyebrow">Text vs binary viewer</span>
+  <h2 id="h-bin">The same int, two ways</h2>
+  <div class="sel-row"><label>int value <input type="number" id="ival" value="65" aria-label="Integer value"></label></div>
+  <div class="stage">
+    <div class="visual">
+      <p><strong>Text</strong> <code>out &lt;&lt; x;</code> writes one byte per digit:</p><div class="bytes" id="txt"></div>
+      <p><strong>Binary</strong> <code>out.write(reinterpret_cast&lt;char*&gt;(&amp;x), sizeof(x));</code> writes the raw int:</p><div class="bytes" id="bin"></div>
+      <p class="panel-note" id="binnote"></p>
+    </div>
+    <div id="bcode"></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-levels">
+  <span class="ex-eyebrow">Go deeper</span><h2 id="h-levels">How and why</h2>
+  <div class="ex-levels">
+    <details class="ex-level" open><summary><span class="ex-level-n">Level 2 · how</span><h3>Open modes</h3></summary><div class="ex-level-body">
+      <p><code>ios::in</code> reads. <code>ios::out</code> writes and empties the file. <code>ios::app</code> writes at the end. <code>ios::binary</code> moves raw bytes. Join flags with <code>|</code>.</p>
+      <p><code>seekg</code> and <code>tellg</code> are for input (g = get). <code>seekp</code> and <code>tellp</code> are for output (p = put).</p>
+    </div></details>
+    <details class="ex-level"><summary><span class="ex-level-n">Level 3 · why</span><h3>Why clear() comes first</h3></summary><div class="ex-level-body">
+      <p>A read past the end sets the eof flag. While a flag is set, every stream operation does nothing. <code>clear()</code> removes the flags, so the next <code>seekg</code> works.</p>
+      <p><span class="ex-tag fact">fact</span> A stream object cannot be copied. Pass it to a function by reference: <code>void readAll(ifstream &amp;f)</code>.</p>
+    </div></details>
+    <details class="ex-level"><summary><span class="ex-level-n">Level 4 · implementation</span><h3>Load a CSV for the project</h3></summary><div class="ex-level-body">
+      <pre class="ex-muted" style="font:.82rem/1.5 var(--mono)">ifstream in("data.txt");
+if (!in) { cerr &lt;&lt; "Cannot open"; return 1; }
+string name; int score;
+while (getline(in, name, ',') &amp;&amp; (in &gt;&gt; score)) {
+    in.ignore();                  // skip the '\n'
+    cout &lt;&lt; name &lt;&lt; " " &lt;&lt; score &lt;&lt; "\n";
+}</pre>
+      <p><strong>Warning:</strong> After <code>in &gt;&gt; score</code>, the newline stays in the stream. Call <code>ignore()</code> before the next <code>getline</code>.</p>
+    </div></details>
+  </div>
+</section>
+<section aria-labelledby="h-quiz"><span class="ex-eyebrow">Quick check</span><h2 id="h-quiz">Past-test style questions</h2><div id="quiz"></div></section>
+<footer class="ex-muted">Rendered from model.md · source: study/03-file-operations.md</footer>
+</main>
+<script type="application/json" id="explainer-model">{"text": "Data Structure and Algorithm", "size": 28, "target": 19, "offset_end": -9, "int_value": 65}</script>
+<script id="explainer-toolkit-js">
+/* Explainer web toolkit · inlined by `explainer sync`. Edit explainer_kit/web/explainer.js, not a page copy.
+ *
+ * Explainer.model          values from model.yaml (the page's <script id="explainer-model"> block)
+ * Explainer.tracker(v)     one shared value; .get() .set(v) .on(fn)
+ * Explainer.slider(el, t, opts)   range input bound to a tracker; presets set the value exactly
+ * Explainer.bars(el, opts) bar chart that keeps each bar's identity; returns update(values)
+ * Explainer.predict(el, opts)     predict-first gate: hides [data-after=id] until the reader commits
+ * Explainer.video(el, opts)       video that stops at predict pauses from the render's timeline.json
+ * Explainer.store                 per-reader storage that never throws (private windows, blocked storage)
+ */
+const Explainer = (() => {
+  const store = {
+    get(key, fallback = null) {
+      try { const v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); } catch { return fallback; }
+    },
+    set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage unavailable */ } },
+  };
+
+  const model = (() => {
+    try { return JSON.parse(document.getElementById("explainer-model")?.textContent || "{}"); } catch { return {}; }
+  })();
+
+  function tracker(initial) {
+    let value = initial;
+    const subs = new Set();
+    return {
+      get: () => value,
+      set(v) { if (v === value) return; value = v; subs.forEach((fn) => fn(value)); },
+      on(fn) { subs.add(fn); fn(value); return () => subs.delete(fn); },
+    };
+  }
+
+  // Escape text that comes from the reader (typed predictions). Author strings may contain markup like <sub>.
+  const esc = (x) => String(x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+  function el(tag, attrs = {}, html = "") {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    if (html) node.innerHTML = html;
+    return node;
+  }
+
+  /* Slider. With `log`, the input moves in log10 space. Presets set the tracker to the exact preset value,
+   * not to the nearest slider step (a 0.005 step would turn 0.5 into 0.501). */
+  function slider(root, t, { id, label, min, max, log = false, step, presets = [], format = (x) => x.toFixed(2),
+                              thermal = false, scale } = {}) {
+    id = id || `ex-slider-${Math.random().toString(36).slice(2, 8)}`;
+    const toInput = (v) => (log ? Math.log10(v) : v);
+    const fromInput = (x) => (log ? 10 ** x : x);
+    root.classList.add("ex-control");
+    root.innerHTML = `<div class="ex-control-head"><label for="${id}">${label}</label>
+      <span class="ex-value" aria-live="polite"></span></div>
+      <input type="range" id="${id}" ${thermal ? 'class="ex-thermal"' : ""} min="${toInput(min)}" max="${toInput(max)}"
+        step="${step ?? (toInput(max) - toInput(min)) / 400}">
+      ${scale ? `<div class="ex-scale" aria-hidden="true">${scale.map((s) => `<span>${s}</span>`).join("")}</div>` : ""}
+      ${presets.length ? `<div class="ex-presets" role="group" aria-label="${label} presets">${presets
+        .map((p) => `<button type="button" data-v="${p.value ?? p}">${p.label ?? format(p.value ?? p)}</button>`).join("")}</div>` : ""}`;
+    const input = root.querySelector("input");
+    const out = root.querySelector(".ex-value");
+    input.addEventListener("input", () => t.set(fromInput(parseFloat(input.value))));
+    root.querySelectorAll(".ex-presets button").forEach((b) => b.addEventListener("click", () => t.set(parseFloat(b.dataset.v))));
+    t.on((v) => {
+      if (Number.isFinite(v)) input.value = toInput(Math.min(Math.max(v, min), max));
+      out.textContent = format(v);
+      input.setAttribute("aria-valuetext", format(v));
+      root.querySelectorAll(".ex-presets button").forEach((b) =>
+        b.setAttribute("aria-pressed", String(Math.abs(parseFloat(b.dataset.v) - v) < 1e-12)));
+    });
+    return input;
+  }
+
+  /* Bars. `labels` is fixed; update(values) changes heights so each bar stays the same object. */
+  function bars(root, { labels, sublabels = [], colors = [], max = 1, format = (x) => x.toFixed(3), tip } = {}) {
+    root.innerHTML = "";
+    const chart = el("div", { class: "ex-bars", role: "img", "aria-label": `Bar chart: ${labels.join(", ")}` });
+    chart.style.setProperty("--n", labels.length);
+    const names = el("div", { class: "ex-bar-labels" });
+    names.style.setProperty("--n", labels.length);
+    const tipEl = el("div", { class: "ex-tip" });
+    tipEl.hidden = true;
+    let current = labels.map(() => 0);
+    const cols = labels.map((name, i) => {
+      const col = el("div", { class: "ex-bar-col", tabindex: "0" }, `<span class="ex-bar-val num"></span><div class="ex-bar"></div>`);
+      if (colors[i]) col.querySelector(".ex-bar").style.setProperty("--c", colors[i]);
+      const show = () => {
+        tipEl.textContent = tip ? tip(i, current[i]) : `${name} · ${format(current[i])}`;
+        tipEl.style.left = `${col.offsetLeft + col.offsetWidth / 2}px`;
+        tipEl.style.top = `${col.offsetTop + col.offsetHeight * (1 - Math.min(current[i] / max, 1)) - 28}px`;
+        tipEl.hidden = false;
+      };
+      ["mouseenter", "focus"].forEach((e) => col.addEventListener(e, show));
+      ["mouseleave", "blur"].forEach((e) => col.addEventListener(e, () => (tipEl.hidden = true)));
+      chart.appendChild(col);
+      names.appendChild(el("span", {}, `${name}${sublabels[i] ? `<small>${sublabels[i]}</small>` : ""}`));
+      return col;
+    });
+    chart.appendChild(tipEl);
+    root.append(chart, names);
+    return function update(values) {
+      current = values;
+      cols.forEach((col, i) => {
+        col.querySelector(".ex-bar").style.height = `${Math.max((values[i] / max) * 100, 0.4)}%`;
+        col.querySelector(".ex-bar-val").textContent = format(values[i]);
+      });
+    };
+  }
+
+  /* Predict-first gate. The reader commits a prediction before the answer appears.
+   * Elements with data-after="<id>" stay hidden until then. The prediction is kept per reader. */
+  function predict(root, { id, question, type = "number", choices = [], unit = "", answer, judge, explain = "" }) {
+    const key = `explainer:${location.pathname}:predict:${id}`;
+    root.classList.add("ex-predict");
+    root.innerHTML = `<span class="ex-predict-head">Predict first</span><p>${question}</p>
+      <form>${type === "choice"
+        ? choices.map((c, i) => `<label class="ex-choice"><input type="radio" name="${id}" value="${i}" required> ${c}</label>`).join("")
+        : `<input type="${type === "number" ? "number" : "text"}" step="any" name="${id}" aria-label="Your prediction" required> ${unit}`}
+        <button type="submit" class="ex-primary">Commit prediction</button></form>
+      <div class="ex-result" aria-live="polite" hidden></div>`;
+    const form = root.querySelector("form");
+    const result = root.querySelector(".ex-result");
+    const gated = () => document.querySelectorAll(`[data-after="${id}"]`);
+    gated().forEach((g) => { g.classList.add("ex-gated"); g.hidden = true; });
+
+    function reveal(guess) {
+      const shown = type === "choice" ? choices[guess] : `${esc(guess)} ${unit}`.trim();
+      const correct = answer === undefined ? null : judge ? judge(guess) : type === "choice" ? guess === answer : null;
+      const verdict = correct === null ? "" : correct ? '<span class="ex-good">matches</span>' : '<span class="ex-bad">does not match</span>';
+      const answerText = answer === undefined ? "" : type === "choice" ? choices[answer] : `${answer} ${unit}`.trim();
+      result.innerHTML = `Your prediction: <strong>${shown}</strong>${answerText ? ` · Result: <strong>${answerText}</strong> ${verdict}` : ""}${explain ? `<br>${explain}` : ""}`;
+      result.hidden = false;
+      form.querySelectorAll("input, button").forEach((x) => (x.disabled = true));
+      gated().forEach((g) => (g.hidden = false));
+      root.dispatchEvent(new CustomEvent("predicted", { detail: { guess } }));
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(form).get(id);
+      const guess = type === "choice" ? Number(data) : type === "number" ? Number(data) : String(data);
+      store.set(key, guess);
+      reveal(guess);
+    });
+    const saved = store.get(key);
+    if (saved !== null) reveal(saved);
+    return { reveal };
+  }
+
+  /* Video with predict pauses. `timeline` is the render's timeline.json (object or URL). At each predict
+   * event the video pauses and asks for a prediction; the reader continues after committing one. */
+  async function video(root, { src, poster, captions, timeline }) {
+    root.classList.add("ex-video");
+    root.innerHTML = `<video controls preload="metadata" playsinline ${poster ? `poster="${poster}"` : ""}>
+        <source src="${src}" type="video/mp4">${captions ? `<track kind="captions" src="${captions}" srclang="en" label="English">` : ""}
+      </video><div class="ex-overlay" hidden><div></div></div><div class="ex-chapters"></div>`;
+    const v = root.querySelector("video");
+    const overlay = root.querySelector(".ex-overlay");
+    let events = [];
+    try {
+      const data = typeof timeline === "string" ? await (await fetch(timeline)).json() : timeline;
+      events = (data?.events || []).filter((e) => e.kind === "predict");
+    } catch { /* no timeline: plain video */ }
+    const done = new Set();
+    const chapters = root.querySelector(".ex-chapters");
+    events.forEach((e, i) => {
+      const b = el("button", { type: "button" }, `Predict ${i + 1} · ${Math.floor(e.t / 60)}:${String(Math.floor(e.t % 60)).padStart(2, "0")}`);
+      b.addEventListener("click", () => { v.currentTime = Math.max(e.t - 0.5, 0); v.play(); });
+      chapters.appendChild(b);
+    });
+    v.addEventListener("timeupdate", () => {
+      const e = events.find((e, i) => !done.has(i) && v.currentTime >= e.t + 1.2 && v.currentTime < e.t + 6);
+      if (!e) return;
+      const i = events.indexOf(e);
+      done.add(i);
+      v.pause();
+      const box = overlay.firstElementChild;
+      predict(box, { id: `video-${i}`, question: e.question, type: "text" });
+      box.addEventListener("predicted", () => {
+        const go = el("button", { type: "button", class: "ex-primary" }, "Continue the video");
+        go.addEventListener("click", () => { overlay.hidden = true; v.play(); });
+        box.appendChild(go);
+        go.focus();
+      }, { once: true });
+      overlay.hidden = false;
+    });
+    return v;
+  }
+
+  return { model, store, tracker, slider, bars, predict, video };
+})();
+</script>
+<script src="../../data/glossary.js"></script>
+<script src="../../data/quizzes.js"></script>
+<script src="../../core/core.js"></script>
+<script>
+DSA.shell("03-files");
+const M = Explainer.model;
+const C = { yellow: "#ffff00", red: "#fc6255", gold: "#f0ac5f", green: "#83c167", blue: "#58c4dd", purple: "#b58cdb", muted: "#6b7591", rule: "#24304d", fg: "#e8e8e8" };
+
+/* ---------- Cursor tape ---------- */
+const TEXT = M.text, SIZE = TEXT.length;
+let pos = 0, fail = false, eof = false, lastRead = null, from = null, stmts = [];
+const tcode = DSA.codeview(document.getElementById("tcode"), "", "statements run · C++");
+function logStmt(s) { stmts.push(s); if (stmts.length > 14) stmts.shift(); tcode.set(['ifstream f("title.txt");', ...stmts].join("\n")); tcode.line(stmts.length + 1); }
+function drawTape() {
+  const svgEl = document.getElementById("tape"); svgEl.innerHTML = "";
+  const w = 580 / SIZE;
+  [...TEXT].forEach((ch, i) => {
+    const on = i === pos && !fail, read = i === lastRead;
+    DSA.svg("rect", { x: 10 + i * w, y: 40, width: w - 2, height: 34, rx: 3, fill: read ? "#13240f" : on ? "#2a2a0c" : "#111729", stroke: on ? C.yellow : read ? C.green : C.rule }, svgEl);
+    DSA.svg("text", { x: 10 + i * w + w / 2 - 1, y: 62, "text-anchor": "middle", "font-size": 12, fill: ch === " " ? C.muted : C.fg, text: ch === " " ? "␣" : ch }, svgEl);
+    if (i % 5 === 0) DSA.svg("text", { x: 10 + i * w + w / 2 - 1, y: 90, "text-anchor": "middle", "font-size": 9, fill: C.muted, text: i }, svgEl);
+  });
+  DSA.svg("text", { x: 10 + SIZE * w, y: 90, "text-anchor": "middle", "font-size": 9, fill: C.muted, text: SIZE }, svgEl);
+  // origins
+  [["beg", 0], ["end", SIZE]].forEach(([n, p]) => DSA.svg("text", { x: 10 + p * w, y: 28, "text-anchor": "middle", "font-size": 10, fill: C.purple, text: "ios::" + n + " ↓" }, svgEl));
+  if (from !== null) { DSA.svg("path", { d: `M${10 + from * w},${110} Q${10 + ((from + pos) / 2) * w},${140} ${10 + pos * w + w / 2},${78}`, fill: "none", stroke: C.gold, "stroke-dasharray": "4 3" }, svgEl); }
+  if (!fail) DSA.svg("text", { x: 10 + Math.min(pos, SIZE) * w + w / 2, y: 122, "text-anchor": "middle", "font-size": 12, fill: C.yellow, text: "↑ cursor" }, svgEl);
+  document.getElementById("tvars").innerHTML = `<span class="var"><b>tellg()</b>${fail ? -1 : pos}</span><span class="var"><b>size</b>${SIZE}</span><span class="var${fail ? " changed" : ""}"><b>state</b>${fail ? (eof ? "eof + fail" : "fail") : "good"}</span>`;
+}
+const cap = (h) => (document.getElementById("tcap").innerHTML = h);
+document.getElementById("seek").addEventListener("click", () => {
+  const off = Math.trunc(Number(document.getElementById("off").value) || 0), o = document.getElementById("orig").value;
+  logStmt(`f.seekg(${off}, ios::${o});`);
+  if (fail) { cap(`<span class="warn">Nothing happens.</span> The stream is in a fail state. Call <code>f.clear()</code> first.`); drawTape(); return; }
+  const base = o === "beg" ? 0 : o === "cur" ? pos : SIZE, t = base + off;
+  if (t < 0) { fail = true; from = null; cap(`Position ${base} − ${Math.abs(off)} = ${t} is before the start of the file. The seek fails and sets the fail flag.`); drawTape(); return; }
+  if (t > SIZE) { from = base; pos = t; lastRead = null; cap(`Position ${base} + ${off} = ${t} is past the end (${SIZE}). seekg allows it, but the next read fails.`); drawTape(); return; }
+  from = base; pos = t; lastRead = null;
+  cap(`ios::${o} is position ${base}. ${base} ${off < 0 ? "−" : "+"} ${Math.abs(off)} = ${t}. tellg() now returns ${t}${t < SIZE ? `, at '${TEXT[t]}'` : ", the end"}.`);
+  drawTape();
+});
+document.getElementById("get").addEventListener("click", () => {
+  logStmt("f.get(ch);");
+  if (fail) { cap(`<span class="warn">Nothing happens.</span> The stream is in a fail state.`); return; }
+  if (pos >= SIZE) { fail = eof = true; cap("The cursor is at the end. get() fails and sets the eof flag."); drawTape(); return; }
+  lastRead = pos; from = null; const ch = TEXT[pos]; pos++;
+  cap(`get(ch) reads '${ch}' and moves the cursor forward one byte, to ${pos}.`); drawTape();
+});
+document.getElementById("readall").addEventListener("click", () => {
+  logStmt("while (f.get(ch)) cout << ch;");
+  if (fail) { cap(`<span class="warn">Nothing happens.</span> The stream is in a fail state.`); return; }
+  const rest = TEXT.slice(pos); pos = SIZE; fail = eof = true; lastRead = null; from = null;
+  cap(`The loop prints "${rest}". The last get() fails at the end and sets eof. Now try seekg.`); drawTape();
+});
+document.getElementById("clear").addEventListener("click", () => {
+  logStmt("f.clear();"); const was = fail; fail = eof = false; if (pos > SIZE) pos = SIZE;
+  cap(was ? "clear() removes the flags. The stream works again. The cursor stays where it was." : "The stream was already good. clear() changes nothing.");
+  drawTape();
+});
+document.getElementById("treset").addEventListener("click", () => { pos = 0; fail = eof = false; lastRead = from = null; stmts = []; logStmt("// the file is open; the cursor is at 0"); cap("The file is open. The cursor is at byte 0."); drawTape(); });
+document.getElementById("treset").click();
+
+Explainer.predict(document.getElementById("predict-1"), {
+  id: "predict-1", type: "number", unit: "", question: `The file holds "${TEXT}". Where is the cursor after <code>seekg(${M.offset_end}, ios::end)</code>?`,
+  answer: M.target, judge: (g) => g === M.target,
+});
+
+/* ---------- >> vs getline ---------- */
+const SSRC = `string s;
+in >> s;              // stops at a space
+getline(in, s);       // reads the whole line
+getline(in, s, ',');  // stops at ','`;
+const scode = DSA.codeview(document.getElementById("scode"), SSRC, "three reads · C++");
+const show = (s) => s.replace(/ /g, "␣");
+function drawReads() {
+  const line = document.getElementById("line").value;
+  const lead = line.match(/^\s*/)[0].length, word = line.slice(lead).split(/\s/)[0];
+  const comma = line.indexOf(",");
+  const rows = [
+    [2, "in >> s", word, line.slice(lead + word.length), "skips leading spaces, then stops at the first space"],
+    [3, "getline(in, s)", line, "", "reads to the end of the line; drops the '\\n'"],
+    [4, "getline(in, s, ',')", comma >= 0 ? line.slice(0, comma) : line, comma >= 0 ? line.slice(comma + 1) : "", comma >= 0 ? "stops at ','; drops it" : "no ',' in the line, so it reads to the end"],
+  ];
+  const el = document.getElementById("reads");
+  el.innerHTML = rows.map(([ln, c, got, rest, why]) => `<div class="read" data-ln="${ln}" tabindex="0"><code>${c}</code><div><span class="tok">${DSA.esc(show(got)) || "(empty)"}</span> <span class="left">left in the stream: ${rest ? DSA.esc(show(rest)) : "(nothing)"}</span><div class="panel-note">${why}</div></div></div>`).join("");
+  el.querySelectorAll(".read").forEach((r) => { const on = () => scode.line(Number(r.dataset.ln)); r.addEventListener("mouseenter", on); r.addEventListener("focus", on); });
+}
+document.getElementById("line").addEventListener("input", drawReads); drawReads();
+
+/* ---------- Text vs binary ---------- */
+const BSRC = `int x = 65;
+ofstream t("num.txt");
+t << x;                            // text: digits
+ofstream b("num.dat", ios::binary);
+b.write(reinterpret_cast<char*>(&x), sizeof(x));`;
+const bcode = DSA.codeview(document.getElementById("bcode"), BSRC, "write an int · C++");
+const hex = (n) => n.toString(16).toUpperCase().padStart(2, "0");
+const printable = (n) => (n >= 32 && n < 127 ? `'${String.fromCharCode(n)}'` : "·");
+function drawBin() {
+  const x = Math.trunc(Number(document.getElementById("ival").value) || 0) | 0;
+  const t = String(x);
+  document.getElementById("txt").innerHTML = [...t].map((c) => `<span class="byte">${hex(c.charCodeAt(0))}<small>'${c}'</small></span>`).join("");
+  const buf = new DataView(new ArrayBuffer(4)); buf.setInt32(0, x, true);
+  document.getElementById("bin").innerHTML = [0, 1, 2, 3].map((i) => `<span class="byte">${hex(buf.getUint8(i))}<small>${printable(buf.getUint8(i))}</small></span>`).join("");
+  document.getElementById("binnote").textContent = `Text uses ${t.length} byte${t.length === 1 ? "" : "s"}, one per character. Binary always uses sizeof(int) = 4 bytes, lowest byte first (little-endian). A text editor shows the binary file as ${[0, 1, 2, 3].map((i) => printable(buf.getUint8(i))).join(" ")}.`;
+  bcode.set(BSRC.replace("int x = 65;", `int x = ${x};`)); bcode.line(5);
+}
+document.getElementById("ival").addEventListener("input", drawBin); drawBin();
+
+DSA.quiz(document.getElementById("quiz"), "03-files");
+</script>
+</body>
+</html>

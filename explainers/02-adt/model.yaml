@@ -1,0 +1,16 @@
+values:
+  area_2: 50.27
+  area_25: 78.54
+  default_radius: 1.0
+  start_radius: 2.0
+  set_value: 9
+  bad_radius: -4
+  bad_area: 201.06
+
+allow: [0, 1, 2, 3, 4, 5, 20, 3.0, 3.14159, 2.5, 12.57, 113.1]
+
+require: []
+claims: []
+accept_unjustified: {}
+terms: []
+quiz: []

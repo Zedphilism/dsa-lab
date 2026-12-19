@@ -1,0 +1,17 @@
+values:
+  factorial_4: 24
+  gcd_example: {a: 48, b: 18, result: 6}
+  fib_calls: {n5: 15, n10: 177, n20: 21891}
+  fib_growth: 1.618
+
+allow: [-1, 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 20]
+
+require: []
+
+claims: []
+
+accept_unjustified: {}
+
+terms: []
+
+quiz: []

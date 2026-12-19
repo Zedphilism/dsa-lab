@@ -1,0 +1,24 @@
+values:
+  example: [7, 8, 3, 1, 6]
+  sorted_example: [2, 4, 6, 8, 10]
+  bubble_example: {comparisons: 10, swaps: 7}
+  selection_sorted: {comparisons: 10, swap_calls: 4, moves: 0}
+  insertion_example: {comparisons: 9, shifts: 7}
+  insertion_sorted: {comparisons: 4, shifts: 0}
+  search_n: 15
+  search_max_probes: 4
+
+allow: [-1, 0, 1, 2, 3, 4, 5, 10, 100, 1000]
+
+require: []
+
+claims: []
+
+accept_unjustified: {log: "binary search halves the range; log is taught in lesson 05 (Big O)"}
+
+terms:
+  - term: swap
+    means: "two items change places; never 'exchange' or 'interchange'"
+    avoid: [exchange, interchange]
+
+quiz: []

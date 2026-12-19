@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 · Linked lists — DSA Lab</title>
+<meta name="claude:search" content="Interactive linked list lesson. Insert and delete in a sorted list with prev and cur pointers beside the C++ code, rewire pointers in the wrong order to create orphan nodes, and compare array and list inserts.">
+<style id="explainer-toolkit-css">
+/* Explainer web toolkit · inlined by `explainer sync`. Do not edit in a page; edit explainer_kit/web/explainer.css. */
+:root {
+  --bg: #F5F7FA; --surface: #FFFFFF; --fg: #13171D; --muted: #5A6372; --rule: #DDE2E9;
+  --accent: #2F5F8F; --bar: #2F5F8F; --bar-soft: #DCE7F2; --cold: #3478D4; --hot: #D9622B; --focus: #B4530F;
+  --good: #2E6B45; --bad: #B23A3A;
+  --tag-fact: #2E6B45; --tag-derived: #2F5F8F; --tag-assume: #6E4C9A; --tag-estimate: #8A5A12; --tag-loose: #9A4A2E;
+  --display: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E1116; --surface: #161A21; --fg: #E5E9EF; --muted: #98A2B0; --rule: #272D36;
+  --accent: #74A6DB; --bar: #74A6DB; --bar-soft: #1F2C3B; --cold: #5D9DF0; --hot: #F0894E; --focus: #F2A65E;
+  --good: #7CC498; --bad: #F08080;
+  --tag-fact: #7CC498; --tag-derived: #74A6DB; --tag-assume: #B79BE0; --tag-estimate: #E2B25F; --tag-loose: #E59A7A;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0E1116; --surface: #161A21; --fg: #E5E9EF; --muted: #98A2B0; --rule: #272D36;
+  --accent: #74A6DB; --bar: #74A6DB; --bar-soft: #1F2C3B; --cold: #5D9DF0; --hot: #F0894E; --focus: #F2A65E;
+  --good: #7CC498; --bad: #F08080;
+  --tag-fact: #7CC498; --tag-derived: #74A6DB; --tag-assume: #B79BE0; --tag-estimate: #E2B25F; --tag-loose: #E59A7A;
+  color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 var(--body); }
+main.ex { max-width: 980px; margin: 0 auto; padding-inline: 20px; padding-block: 32px 64px; display: grid; gap: 56px; }
+.ex h1, .ex h2, .ex h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+.ex h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.05; }
+.ex h2 { font-size: 1.5rem; }
+.ex h3 { font-size: 1.1rem; }
+.ex p { margin: 0; max-width: 65ch; }
+.ex a { color: var(--accent); }
+.ex section, .ex header { display: grid; gap: 16px; }
+.ex code, .ex .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.ex :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ex-eyebrow, .ex .ex-eyebrow { font: 500 0.75rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.ex-lede { font-size: 1.15rem; }
+.ex-muted { color: var(--muted); }
+
+/* Panel: the instrument */
+.ex-panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 20px; display: grid; gap: 20px; min-width: 0; }
+.ex-row { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 24px; align-items: end; }
+@media (max-width: 680px) { .ex-row { grid-template-columns: minmax(0, 1fr); } }
+
+/* Slider */
+.ex-control { display: grid; gap: 8px; }
+.ex-control-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ex-value { font: 500 1.6rem/1 var(--mono); font-variant-numeric: tabular-nums; }
+.ex input[type=range] { width: 100%; appearance: none; height: 8px; border-radius: 4px; background: var(--track, linear-gradient(90deg, var(--bar-soft), var(--bar))); }
+.ex input[type=range].ex-thermal { --track: linear-gradient(90deg, var(--cold), var(--muted) 50%, var(--hot)); }
+.ex input[type=range]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); border: 2px solid var(--fg); cursor: pointer; }
+.ex input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--surface); border: 2px solid var(--fg); cursor: pointer; }
+.ex-scale { display: flex; justify-content: space-between; font: 0.75rem var(--mono); color: var(--muted); }
+.ex-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.ex button, .ex .ex-button { font: 500 0.85rem var(--mono); color: var(--fg); background: transparent; border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+.ex button:hover { border-color: var(--muted); }
+.ex button[aria-pressed="true"], .ex button.ex-primary { background: var(--fg); color: var(--surface); border-color: var(--fg); }
+.ex button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Bars */
+.ex-bars { position: relative; display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); gap: 12px; height: 240px; align-items: end;
+  border-bottom: 1px solid var(--rule); background-image: linear-gradient(var(--rule) 1px, transparent 1px); background-size: 100% 25%; }
+.ex-bar-col { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; outline: none; }
+.ex-bar { width: min(56px, 70%); background: var(--c, var(--bar)); border-radius: 4px 4px 0 0; min-height: 1px; transition: height 220ms ease; }
+.ex-bar-val { font: 500 0.85rem var(--mono); font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+.ex-bar-labels { display: grid; grid-template-columns: repeat(var(--n, 4), 1fr); gap: 12px; text-align: center; font: 500 0.95rem var(--mono); padding-top: 6px; }
+.ex-bar-labels small { display: block; color: var(--muted); font-weight: 400; font-size: 0.75rem; }
+.ex-tip { position: absolute; z-index: 2; pointer-events: none; background: var(--fg); color: var(--surface); font: 0.78rem/1.4 var(--mono); padding: 6px 8px; border-radius: 6px; white-space: nowrap; transform: translate(-50%, -100%); }
+
+/* Readouts */
+.ex-readouts { display: grid; gap: 16px; }
+.ex-readout { display: grid; gap: 4px; }
+.ex-readout .ex-label { font: 500 0.72rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.ex-readout .ex-value { font-size: 1.25rem; }
+.ex-meter { height: 6px; background: var(--bar-soft); border-radius: 3px; overflow: hidden; }
+.ex-meter > div { height: 100%; background: var(--bar); border-radius: 3px; transition: width 220ms ease; }
+
+/* Tables and formulas */
+.ex-table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+.ex table { border-collapse: collapse; width: 100%; font: 0.9rem var(--mono); font-variant-numeric: tabular-nums; }
+.ex th, .ex td { padding: 10px 14px; text-align: right; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.ex th:first-child, .ex td:first-child { text-align: left; }
+.ex thead th { font-weight: 500; color: var(--muted); font-size: 0.78rem; }
+.ex tbody tr:last-child td { border-bottom: 0; }
+.ex-law { font: 500 clamp(1rem, 3vw, 1.35rem) var(--mono); padding: 16px 20px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; overflow-x: auto; white-space: nowrap; }
+.ex-live { color: var(--focus); }
+@media (max-width: 520px) { .ex th, .ex td { padding: 8px; } .ex table { font-size: 0.8rem; } }
+
+/* Epistemic tags */
+.ex-tag { justify-self: start; display: inline-block; font: 500 0.7rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 6px; border: 1px solid currentColor; border-radius: 4px; color: var(--muted); }
+.ex-tag.fact { color: var(--tag-fact); } .ex-tag.derived { color: var(--tag-derived); } .ex-tag.assumption { color: var(--tag-assume); }
+.ex-tag.estimate { color: var(--tag-estimate); } .ex-tag.loose { color: var(--tag-loose); }
+.ex-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.ex-card { display: grid; gap: 6px; align-content: start; padding-top: 12px; border-top: 2px solid var(--rule); min-width: 0; }
+
+/* Predict-first gate */
+.ex-predict { border: 2px solid var(--focus); border-radius: 10px; padding: 16px 20px; display: grid; gap: 12px; background: var(--surface); }
+.ex-predict .ex-predict-head { font: 500 0.75rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--focus); }
+.ex-predict form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ex-predict input[type=number], .ex-predict input[type=text] { font: 1rem var(--mono); padding: 6px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--fg); width: 10em; }
+.ex-predict label.ex-choice { display: inline-flex; gap: 6px; align-items: center; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 6px; cursor: pointer; }
+.ex-predict .ex-result { font-family: var(--mono); }
+.ex-predict .ex-result .ex-good { color: var(--good); } .ex-predict .ex-result .ex-bad { color: var(--bad); }
+.ex-gated[hidden] { display: none !important; }
+
+/* Progressive disclosure */
+.ex-levels { display: grid; gap: 12px; }
+.ex-level { border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); }
+.ex-level > summary { cursor: pointer; padding: 14px 18px; list-style: none; display: flex; gap: 12px; align-items: baseline; }
+.ex-level > summary::-webkit-details-marker { display: none; }
+.ex-level > summary .ex-level-n { font: 500 0.72rem var(--mono); color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.ex-level > summary h3 { font-size: 1.05rem; }
+.ex-level > .ex-level-body { padding: 0 18px 18px; display: grid; gap: 12px; }
+.ex-level[open] > summary { border-bottom: 1px solid var(--rule); margin-bottom: 14px; }
+
+/* Video with predict pauses */
+.ex-video { position: relative; display: grid; gap: 10px; }
+.ex-video video { width: 100%; max-width: 100%; aspect-ratio: 16 / 9; background: #0E0E12; border-radius: 8px; display: block; }
+.ex-video .ex-overlay { position: absolute; inset: 0 0 auto 0; aspect-ratio: 16 / 9; display: grid; place-items: center; background: rgba(14, 14, 18, 0.82); border-radius: 8px; padding: 16px; }
+.ex-video .ex-overlay[hidden] { display: none; }
+.ex-video .ex-overlay .ex-predict { max-width: 520px; width: 100%; }
+.ex-chapters { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.ex-summary { display: grid; gap: 8px; padding-left: 1.2em; margin: 0; max-width: 65ch; }
+.ex footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (prefers-reduced-motion: reduce) { .ex-bar, .ex-meter > div { transition: none; } }
+</style>
+<link rel="stylesheet" href="../../core/theme.css">
+<style>
+.sel-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.case { font: 500 .85rem var(--mono); color: var(--gold); }
+</style>
+</head>
+<body>
+<main class="ex">
+<header>
+  <span class="ex-eyebrow">Chapter 7 · Lesson 08</span>
+  <h1>Linked lists</h1>
+  <p class="lesson-goal">Goal: insert and delete a <span data-term="node">node</span> by changing <span data-term="pointer">pointers</span>. Keep every node reachable from <span data-term="head">head</span>.</p>
+</header>
+
+<section class="widget" aria-labelledby="h-ops">
+  <span class="ex-eyebrow">Sorted list · insertSorted and deleteNode</span>
+  <h2 id="h-ops">Walk with prev and cur</h2>
+  <div class="sel-row">
+    <label>value <input type="number" id="val" value="6" aria-label="Value"></label>
+    <button type="button" id="ins" class="primary">insertSorted</button>
+    <button type="button" id="del">deleteNode</button>
+    <button type="button" id="empty">Empty the list</button>
+    <button type="button" id="preset">Reset to 2 5 8 12</button>
+    <span class="case" id="case"></span>
+  </div>
+  <div class="stage">
+    <div class="visual"><svg id="list" viewBox="0 0 600 230" role="img" aria-label="Linked list"></svg>
+      <div class="legend"><span><i style="background:var(--yellow)"></i>cur</span><span><i style="background:var(--purple)"></i>prev</span><span><i style="background:var(--gold)"></i>new node</span><span><i style="background:var(--red)"></i>deleted / orphan</span></div>
+    </div>
+    <div id="code"></div>
+  </div>
+  <div class="caption" id="cap" aria-live="polite"></div>
+  <div id="ctl"></div>
+  <div class="vars" id="vars"></div>
+</section>
+
+<section aria-labelledby="h-predict">
+  <span class="ex-eyebrow">Predict first</span>
+  <h2 id="h-predict">Which pointer first?</h2>
+  <div id="predict-1"></div>
+  <div data-after="predict-1" class="okbox"><p>Set <code>newNode->next = cur->next</code> first. It saves the link to the rest of the list. If you set <code>cur->next</code> first, the address of node 5 is lost, and nodes 5 and 3 become <span data-term="orphan">orphans</span>. Try both orders below.</p></div>
+</section>
+
+<section class="widget" aria-labelledby="h-surgery">
+  <span class="ex-eyebrow">Pointer surgery board</span>
+  <h2 id="h-surgery">Insert 6 after 7. Choose the order.</h2>
+  <div class="sel-row">
+    <button type="button" id="s-a">A: newNode-&gt;next = cur-&gt;next;</button>
+    <button type="button" id="s-b">B: cur-&gt;next = newNode;</button>
+    <button type="button" id="s-reset">⟲ Reset</button>
+  </div>
+  <div class="visual"><svg id="surgery" viewBox="0 0 600 230" role="img" aria-label="Pointer surgery"></svg></div>
+  <div class="caption" id="s-cap" aria-live="polite"></div>
+</section>
+
+<section class="widget" aria-labelledby="h-shift">
+  <span class="ex-eyebrow">Array vs list shifter</span>
+  <h2 id="h-shift">Insert at index k</h2>
+  <div id="k-slider"></div>
+  <div class="visual"><svg id="shift" viewBox="0 0 600 220" class="svg-anim" role="img" aria-label="Array against list insert"></svg></div>
+  <div class="vars" id="shift-vars"></div>
+</section>
+
+<section class="widget" aria-labelledby="h-types">
+  <span class="ex-eyebrow">Type switcher</span>
+  <h2 id="h-types">Which pointers does each type add?</h2>
+  <div class="sel-row" role="group" aria-label="List type" id="types"></div>
+  <div class="visual"><svg id="type-svg" viewBox="0 0 600 150" role="img" aria-label="List type diagram"></svg></div>
+  <p id="type-note"></p>
+</section>
+
+<section aria-labelledby="h-levels">
+  <span class="ex-eyebrow">Go deeper</span><h2 id="h-levels">How and why</h2>
+  <div class="ex-levels">
+    <details class="ex-level" open><summary><span class="ex-level-n">Level 2 · how</span><h3>Four insert cases, two branches</h3></summary><div class="ex-level-body">
+      <p><strong>Empty or front:</strong> prev is NULL. Set <code>n->next = head</code>, then <code>head = n</code>.</p>
+      <p><strong>Middle or back:</strong> set <code>n->next = prev->next</code>, then <code>prev->next = n</code>. At the back, prev->next is NULL, so the same code works.</p>
+      <p><strong>Delete:</strong> link the previous node to the next node. Then <code>delete</code> the node.</p>
+    </div></details>
+    <details class="ex-level"><summary><span class="ex-level-n">Level 3 · why</span><h3>Why order matters</h3></summary><div class="ex-level-body">
+      <p>A node is reachable only through a pointer. The assignment <code>cur->next = n</code> writes over the only copy of the address of the next node. So save that address in <code>n->next</code> first.</p>
+      <p><span class="ex-tag fact">fact</span> An array finds item k in O(1) but moves n − k items to insert. A list moves no items but walks k nodes to find the place.</p>
+    </div></details>
+    <details class="ex-level"><summary><span class="ex-level-n">Level 4 · implementation</span><h3>Test 2 checklist</h3></summary><div class="ex-level-body">
+      <p><strong>Warning:</strong> Test <code>head == NULL</code> first.</p>
+      <p><strong>Warning:</strong> Save <code>prev</code> before you move <code>cur</code>.</p>
+      <p>In a doubly list, update <code>next</code> and <code>prev</code>. Update <code>tail</code> when you insert or delete at the end.</p>
+      <p>Write a destructor that deletes every node. Otherwise memory leaks.</p>
+      <pre class="ex-muted" style="font:.82rem/1.5 var(--mono)">struct N { string name; float cpa; N *next, *prev; };</pre>
+    </div></details>
+  </div>
+</section>
+<section aria-labelledby="h-quiz"><span class="ex-eyebrow">Quick check</span><h2 id="h-quiz">Past-test style questions</h2><div id="quiz"></div></section>
+<footer class="ex-muted">Rendered from model.md · source: study/08-linked-lists.md</footer>
+</main>
+<script type="application/json" id="explainer-model">{"sorted_list": [2, 5, 8, 12], "surgery_list": [7, 5, 3], "surgery_insert": 6, "shifter_n": 8}</script>
+<script id="explainer-toolkit-js">
+/* Explainer web toolkit · inlined by `explainer sync`. Edit explainer_kit/web/explainer.js, not a page copy.
+ *
+ * Explainer.model          values from model.yaml (the page's <script id="explainer-model"> block)
+ * Explainer.tracker(v)     one shared value; .get() .set(v) .on(fn)
+ * Explainer.slider(el, t, opts)   range input bound to a tracker; presets set the value exactly
+ * Explainer.bars(el, opts) bar chart that keeps each bar's identity; returns update(values)
+ * Explainer.predict(el, opts)     predict-first gate: hides [data-after=id] until the reader commits
+ * Explainer.video(el, opts)       video that stops at predict pauses from the render's timeline.json
+ * Explainer.store                 per-reader storage that never throws (private windows, blocked storage)
+ */
+const Explainer = (() => {
+  const store = {
+    get(key, fallback = null) {
+      try { const v = localStorage.getItem(key); return v === null ? fallback : JSON.parse(v); } catch { return fallback; }
+    },
+    set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage unavailable */ } },
+  };
+
+  const model = (() => {
+    try { return JSON.parse(document.getElementById("explainer-model")?.textContent || "{}"); } catch { return {}; }
+  })();
+
+  function tracker(initial) {
+    let value = initial;
+    const subs = new Set();
+    return {
+      get: () => value,
+      set(v) { if (v === value) return; value = v; subs.forEach((fn) => fn(value)); },
+      on(fn) { subs.add(fn); fn(value); return () => subs.delete(fn); },
+    };
+  }
+
+  // Escape text that comes from the reader (typed predictions). Author strings may contain markup like <sub>.
+  const esc = (x) => String(x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+  function el(tag, attrs = {}, html = "") {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    if (html) node.innerHTML = html;
+    return node;
+  }
+
+  /* Slider. With `log`, the input moves in log10 space. Presets set the tracker to the exact preset value,
+   * not to the nearest slider step (a 0.005 step would turn 0.5 into 0.501). */
+  function slider(root, t, { id, label, min, max, log = false, step, presets = [], format = (x) => x.toFixed(2),
+                              thermal = false, scale } = {}) {
+    id = id || `ex-slider-${Math.random().toString(36).slice(2, 8)}`;
+    const toInput = (v) => (log ? Math.log10(v) : v);
+    const fromInput = (x) => (log ? 10 ** x : x);
+    root.classList.add("ex-control");
+    root.innerHTML = `<div class="ex-control-head"><label for="${id}">${label}</label>
+      <span class="ex-value" aria-live="polite"></span></div>
+      <input type="range" id="${id}" ${thermal ? 'class="ex-thermal"' : ""} min="${toInput(min)}" max="${toInput(max)}"
+        step="${step ?? (toInput(max) - toInput(min)) / 400}">
+      ${scale ? `<div class="ex-scale" aria-hidden="true">${scale.map((s) => `<span>${s}</span>`).join("")}</div>` : ""}
+      ${presets.length ? `<div class="ex-presets" role="group" aria-label="${label} presets">${presets
+        .map((p) => `<button type="button" data-v="${p.value ?? p}">${p.label ?? format(p.value ?? p)}</button>`).join("")}</div>` : ""}`;
+    const input = root.querySelector("input");
+    const out = root.querySelector(".ex-value");
+    input.addEventListener("input", () => t.set(fromInput(parseFloat(input.value))));
+    root.querySelectorAll(".ex-presets button").forEach((b) => b.addEventListener("click", () => t.set(parseFloat(b.dataset.v))));
+    t.on((v) => {
+      if (Number.isFinite(v)) input.value = toInput(Math.min(Math.max(v, min), max));
+      out.textContent = format(v);
+      input.setAttribute("aria-valuetext", format(v));
+      root.querySelectorAll(".ex-presets button").forEach((b) =>
+        b.setAttribute("aria-pressed", String(Math.abs(parseFloat(b.dataset.v) - v) < 1e-12)));
+    });
+    return input;
+  }
+
+  /* Bars. `labels` is fixed; update(values) changes heights so each bar stays the same object. */
+  function bars(root, { labels, sublabels = [], colors = [], max = 1, format = (x) => x.toFixed(3), tip } = {}) {
+    root.innerHTML = "";
+    const chart = el("div", { class: "ex-bars", role: "img", "aria-label": `Bar chart: ${labels.join(", ")}` });
+    chart.style.setProperty("--n", labels.length);
+    const names = el("div", { class: "ex-bar-labels" });
+    names.style.setProperty("--n", labels.length);
+    const tipEl = el("div", { class: "ex-tip" });
+    tipEl.hidden = true;
+    let current = labels.map(() => 0);
+    const cols = labels.map((name, i) => {
+      const col = el("div", { class: "ex-bar-col", tabindex: "0" }, `<span class="ex-bar-val num"></span><div class="ex-bar"></div>`);
+      if (colors[i]) col.querySelector(".ex-bar").style.setProperty("--c", colors[i]);
+      const show = () => {
+        tipEl.textContent = tip ? tip(i, current[i]) : `${name} · ${format(current[i])}`;
+        tipEl.style.left = `${col.offsetLeft + col.offsetWidth / 2}px`;
+        tipEl.style.top = `${col.offsetTop + col.offsetHeight * (1 - Math.min(current[i] / max, 1)) - 28}px`;
+        tipEl.hidden = false;
+      };
+      ["mouseenter", "focus"].forEach((e) => col.addEventListener(e, show));
+      ["mouseleave", "blur"].forEach((e) => col.addEventListener(e, () => (tipEl.hidden = true)));
+      chart.appendChild(col);
+      names.appendChild(el("span", {}, `${name}${sublabels[i] ? `<small>${sublabels[i]}</small>` : ""}`));
+      return col;
+    });
+    chart.appendChild(tipEl);
+    root.append(chart, names);
+    return function update(values) {
+      current = values;
+      cols.forEach((col, i) => {
+        col.querySelector(".ex-bar").style.height = `${Math.max((values[i] / max) * 100, 0.4)}%`;
+        col.querySelector(".ex-bar-val").textContent = format(values[i]);
+      });
+    };
+  }
+
+  /* Predict-first gate. The reader commits a prediction before the answer appears.
+   * Elements with data-after="<id>" stay hidden until then. The prediction is kept per reader. */
+  function predict(root, { id, question, type = "number", choices = [], unit = "", answer, judge, explain = "" }) {
+    const key = `explainer:${location.pathname}:predict:${id}`;
+    root.classList.add("ex-predict");
+    root.innerHTML = `<span class="ex-predict-head">Predict first</span><p>${question}</p>
+      <form>${type === "choice"
+        ? choices.map((c, i) => `<label class="ex-choice"><input type="radio" name="${id}" value="${i}" required> ${c}</label>`).join("")
+        : `<input type="${type === "number" ? "number" : "text"}" step="any" name="${id}" aria-label="Your prediction" required> ${unit}`}
+        <button type="submit" class="ex-primary">Commit prediction</button></form>
+      <div class="ex-result" aria-live="polite" hidden></div>`;
+    const form = root.querySelector("form");
+    const result = root.querySelector(".ex-result");
+    const gated = () => document.querySelectorAll(`[data-after="${id}"]`);
+    gated().forEach((g) => { g.classList.add("ex-gated"); g.hidden = true; });
+
+    function reveal(guess) {
+      const shown = type === "choice" ? choices[guess] : `${esc(guess)} ${unit}`.trim();
+      const correct = answer === undefined ? null : judge ? judge(guess) : type === "choice" ? guess === answer : null;
+      const verdict = correct === null ? "" : correct ? '<span class="ex-good">matches</span>' : '<span class="ex-bad">does not match</span>';
+      const answerText = answer === undefined ? "" : type === "choice" ? choices[answer] : `${answer} ${unit}`.trim();
+      result.innerHTML = `Your prediction: <strong>${shown}</strong>${answerText ? ` · Result: <strong>${answerText}</strong> ${verdict}` : ""}${explain ? `<br>${explain}` : ""}`;
+      result.hidden = false;
+      form.querySelectorAll("input, button").forEach((x) => (x.disabled = true));
+      gated().forEach((g) => (g.hidden = false));
+      root.dispatchEvent(new CustomEvent("predicted", { detail: { guess } }));
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(form).get(id);
+      const guess = type === "choice" ? Number(data) : type === "number" ? Number(data) : String(data);
+      store.set(key, guess);
+      reveal(guess);
+    });
+    const saved = store.get(key);
+    if (saved !== null) reveal(saved);
+    return { reveal };
+  }
+
+  /* Video with predict pauses. `timeline` is the render's timeline.json (object or URL). At each predict
+   * event the video pauses and asks for a prediction; the reader continues after committing one. */
+  async function video(root, { src, poster, captions, timeline }) {
+    root.classList.add("ex-video");
+    root.innerHTML = `<video controls preload="metadata" playsinline ${poster ? `poster="${poster}"` : ""}>
+        <source src="${src}" type="video/mp4">${captions ? `<track kind="captions" src="${captions}" srclang="en" label="English">` : ""}
+      </video><div class="ex-overlay" hidden><div></div></div><div class="ex-chapters"></div>`;
+    const v = root.querySelector("video");
+    const overlay = root.querySelector(".ex-overlay");
+    let events = [];
+    try {
+      const data = typeof timeline === "string" ? await (await fetch(timeline)).json() : timeline;
+      events = (data?.events || []).filter((e) => e.kind === "predict");
+    } catch { /* no timeline: plain video */ }
+    const done = new Set();
+    const chapters = root.querySelector(".ex-chapters");
+    events.forEach((e, i) => {
+      const b = el("button", { type: "button" }, `Predict ${i + 1} · ${Math.floor(e.t / 60)}:${String(Math.floor(e.t % 60)).padStart(2, "0")}`);
+      b.addEventListener("click", () => { v.currentTime = Math.max(e.t - 0.5, 0); v.play(); });
+      chapters.appendChild(b);
+    });
+    v.addEventListener("timeupdate", () => {
+      const e = events.find((e, i) => !done.has(i) && v.currentTime >= e.t + 1.2 && v.currentTime < e.t + 6);
+      if (!e) return;
+      const i = events.indexOf(e);
+      done.add(i);
+      v.pause();
+      const box = overlay.firstElementChild;
+      predict(box, { id: `video-${i}`, question: e.question, type: "text" });
+      box.addEventListener("predicted", () => {
+        const go = el("button", { type: "button", class: "ex-primary" }, "Continue the video");
+        go.addEventListener("click", () => { overlay.hidden = true; v.play(); });
+        box.appendChild(go);
+        go.focus();
+      }, { once: true });
+      overlay.hidden = false;
+    });
+    return v;
+  }
+
+  return { model, store, tracker, slider, bars, predict, video };
+})();
+</script>
+<script src="../../data/glossary.js"></script>
+<script src="../../data/quizzes.js"></script>
+<script src="../../core/core.js"></script>
+<script>
+DSA.shell("08-linked-list");
+const M = Explainer.model;
+const C = { yellow: "#ffff00", red: "#fc6255", gold: "#f0ac5f", green: "#83c167", blue: "#58c4dd", purple: "#b58cdb", muted: "#6b7591", rule: "#24304d", fg: "#e8e8e8" };
+
+/* ---------- Shared list renderer ----------
+ * st = { nodes: {id: {v, next}}, head, float: id|null, ptr: {name: id}, hl: {id: color}, gone: [id] } */
+function drawList(svgEl, st, { y0 = 110, gap = 115 } = {}) {
+  svgEl.innerHTML = "";
+  const defs = DSA.svg("defs", {}, svgEl);
+  ["a", "r"].forEach((k) => { const m = DSA.svg("marker", { id: svgEl.id + k, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs); DSA.svg("path", { d: "M0,0L10,5L0,10z", fill: k === "a" ? C.fg : C.red }, m); });
+  const chain = [], seen = new Set();
+  for (let id = st.head; id != null && !seen.has(id); id = st.nodes[id].next) { seen.add(id); chain.push(id); }
+  const pos = {}, W = 74, H = 40;
+  chain.forEach((id, i) => (pos[id] = { x: 70 + i * gap, y: y0 }));
+  let ox = 70;
+  // orphans in chain order: start from those that no other orphan points to
+  const rest = Object.keys(st.nodes).map(Number).filter((id) => !pos[id] && id !== st.float);
+  const pointed = new Set(rest.map((id) => st.nodes[id].next));
+  const ordered = [];
+  rest.filter((id) => !pointed.has(id)).forEach((id) => { for (let k = id; k != null && rest.includes(k) && !ordered.includes(k); k = st.nodes[k].next) ordered.push(k); });
+  rest.forEach((id) => !ordered.includes(id) && ordered.push(id));
+  [...(st.float != null && !pos[st.float] ? [st.float] : []), ...ordered].forEach((id) => {
+    if (pos[id]) return;
+    if (id === st.float) {
+      const nx = st.nodes[id].next, p = st.after != null && pos[st.after] ? pos[st.after].x + gap / 2 : nx != null && pos[nx] ? pos[nx].x - gap / 2 : 70 + chain.length * gap;
+      pos[id] = { x: p, y: y0 - 80 };
+    } else { pos[id] = { x: ox, y: y0 + 75, orphan: true }; ox += gap; }
+  });
+  const box = (id) => {
+    const p = pos[id], n = st.nodes[id], gone = (st.gone || []).includes(id), orphan = p.orphan && !gone;
+    const col = st.hl && st.hl[id] ? st.hl[id] : gone || orphan ? C.red : id === st.float ? C.gold : C.blue;
+    DSA.svg("rect", { x: p.x, y: p.y, width: W, height: H, rx: 6, fill: gone || orphan ? "#3b1714" : "#111729", stroke: col, "stroke-width": 2 }, svgEl);
+    DSA.svg("line", { x1: p.x + 48, x2: p.x + 48, y1: p.y, y2: p.y + H, stroke: col }, svgEl);
+    DSA.svg("text", { x: p.x + 24, y: p.y + 26, "text-anchor": "middle", "font-size": 15, fill: C.fg, text: n.v }, svgEl);
+    if (orphan) DSA.svg("text", { x: p.x + W / 2, y: p.y + H + 16, "text-anchor": "middle", "font-size": 11, fill: C.red, text: "orphan: leak" }, svgEl);
+    if (gone) DSA.svg("text", { x: p.x + W / 2, y: p.y + H + 16, "text-anchor": "middle", "font-size": 11, fill: C.red, text: "delete" }, svgEl);
+  };
+  const arrow = (x1, y1, x2, y2, red) => DSA.svg("path", { d: `M${x1},${y1} C${x1 + 30},${y1} ${x2 - 30},${y2} ${x2},${y2}`, fill: "none", stroke: red ? C.red : C.fg, "stroke-width": 1.6, "marker-end": `url(#${svgEl.id}${red ? "r" : "a"})` }, svgEl);
+  Object.keys(pos).map(Number).forEach((id) => {
+    const p = pos[id], nx = st.nodes[id].next, sx = p.x + 61, sy = p.y + H / 2;
+    DSA.svg("circle", { cx: sx, cy: sy, r: 3, fill: C.fg }, svgEl);
+    if (nx == null) { if (!p.orphan || id !== st.float) DSA.svg("text", { x: sx + 18, y: sy + 4, "font-size": 11, fill: C.muted, text: "NULL" }, svgEl); return; }
+    const t = pos[nx]; if (!t) return;
+    if (nx === id) { DSA.svg("path", { d: `M${sx},${sy} C${sx + 40},${sy - 50} ${p.x - 20},${p.y - 30} ${p.x + 10},${p.y}`, fill: "none", stroke: C.red, "stroke-width": 1.6, "marker-end": `url(#${svgEl.id}r)` }, svgEl); return; }
+    arrow(sx, sy, t.x, t.y + (t.y > p.y ? 0 : t.y < p.y ? H : H / 2), false);
+  });
+  // head pointer
+  DSA.svg("text", { x: 6, y: y0 - 18, "font-size": 12, fill: C.green, text: "head" }, svgEl);
+  if (st.head != null && pos[st.head]) arrow(24, y0 - 14, pos[st.head].x, pos[st.head].y + 6);
+  else DSA.svg("text", { x: 6, y: y0 + 4, "font-size": 12, fill: C.muted, text: "NULL" }, svgEl);
+  Object.keys(pos).forEach((id) => box(Number(id)));
+  // walking pointers
+  const used = {};
+  Object.entries(st.ptr || {}).forEach(([name, id]) => {
+    const col = name === "cur" ? C.yellow : name === "prev" ? C.purple : C.gold;
+    if (id == null) { DSA.svg("text", { x: 70 + chain.length * gap + 40, y: y0 + 64 + (name === "prev" ? 14 : 0), "font-size": 12, fill: col, text: `${name} = NULL` }, svgEl); return; }
+    const p = pos[id]; if (!p) return;
+    const k = (used[id] = (used[id] || 0) + 1);
+    DSA.svg("text", { x: p.x + W / 2, y: p.y + H + 16 + (k - 1) * 14 + (p.orphan ? 14 : 0), "text-anchor": "middle", "font-size": 12, fill: col, text: "↑ " + name }, svgEl);
+  });
+  const maxX = Math.max(600, ...Object.values(pos).map((p) => p.x + W + 70));
+  svgEl.setAttribute("viewBox", `0 0 ${maxX} 262`);
+}
+
+/* ---------- insertSorted / deleteNode ---------- */
+const SRC_INS = `Node* List::insertSorted(double x) {
+    Node *cur = head, *prev = NULL;
+    while (cur && x > cur->data) {
+        prev = cur;              // save prev BEFORE moving cur
+        cur = cur->next;
+    }
+    Node *n = new Node{x, NULL};
+    if (!prev) {                 // empty list or front
+        n->next = head;
+        head = n;
+    } else {                     // middle or back
+        n->next = prev->next;
+        prev->next = n;
+    }
+    return n;
+}`;
+const SRC_DEL = `int List::deleteNode(double x) {
+    Node *cur = head, *prev = NULL; int i = 1;
+    while (cur && cur->data != x) {
+        prev = cur; cur = cur->next; i++;
+    }
+    if (!cur) return 0;          // not found
+    if (prev) prev->next = cur->next;
+    else      head = cur->next;  // deleting the head
+    delete cur;
+    return i;
+}`;
+let nextId = 1;
+function build(vals) { const nodes = {}; let head = null; for (let i = vals.length - 1; i >= 0; i--) { const id = nextId++; nodes[id] = { v: vals[i], next: head }; head = id; } return { nodes, head }; }
+let L = build(M.sorted_list);
+const valuesOf = (l) => { const out = []; for (let id = l.head; id != null; id = l.nodes[id].next) out.push(l.nodes[id].v); return out; };
+function* insertGen(l, x) {
+  const nodes = l.nodes; let head = l.head, cur = head, prev = null;
+  const S = (line, say, extra = {}) => ({ line, say, nodes, head, ptr: { prev, cur }, vars: { x, "prev": prev == null ? "NULL" : nodes[prev].v, "cur": cur == null ? "NULL" : nodes[cur].v }, ...extra });
+  yield S(2, `Start: cur = head, prev = NULL.${head == null ? " The list is empty." : ""}`);
+  while (cur != null && x > nodes[cur].v) {
+    yield S(3, `cur->data = ${nodes[cur].v}. ${x} > ${nodes[cur].v}, so keep walking.`);
+    prev = cur; yield S(4, `<span class="warn">Save prev first:</span> prev = cur (${nodes[prev].v}).`);
+    cur = nodes[cur].next; yield S(5, `Move cur to the next node${cur == null ? ": NULL" : ` (${nodes[cur].v})`}.`);
+  }
+  yield S(3, cur == null ? "cur is NULL. Stop walking." : `${x} ≤ ${nodes[cur].v}. Stop walking. The new node goes before cur.`);
+  const n = nextId++; nodes[n] = { v: x, next: null };
+  const kase = prev == null ? (head == null ? "empty list" : "front") : cur == null ? "back" : "middle";
+  yield S(7, `Make a new node with ${x}. Case: <strong>${kase}</strong>.`, { float: n, after: prev, ptr: { prev, cur, n }, kase });
+  if (prev == null) {
+    yield S(8, "prev is NULL, so take the empty/front branch.", { float: n, ptr: { prev, cur, n }, kase });
+    nodes[n].next = head; yield S(9, `n->next = head${head == null ? " (NULL)" : ` (${nodes[head].v})`}.`, { float: n, ptr: { prev, cur, n }, kase });
+    head = n; yield S(10, `head = n. ${x} is the first node.`, { ptr: { n }, kase });
+  } else {
+    yield S(11, "prev is not NULL, so take the middle/back branch.", { float: n, after: prev, ptr: { prev, cur, n }, kase });
+    nodes[n].next = nodes[prev].next; yield S(12, `n->next = prev->next${cur == null ? " (NULL)" : ` (${nodes[cur].v})`}. The rest of the list is safe.`, { float: n, after: prev, ptr: { prev, cur, n }, kase });
+    nodes[prev].next = n; yield S(13, `prev->next = n. Now ${nodes[prev].v} → ${x}${cur == null ? "" : ` → ${nodes[cur].v}`}.`, { ptr: { prev, cur, n }, kase });
+  }
+  yield S(15, `Done: ${valuesOf({ nodes, head }).join(" → ")} → NULL.`, { ptr: {}, kase, done: true });
+}
+function* deleteGen(l, x) {
+  const nodes = l.nodes; let head = l.head, cur = head, prev = null, i = 1;
+  const S = (line, say, extra = {}) => ({ line, say, nodes, head, ptr: { prev, cur }, vars: { x, i, prev: nodes[prev] ? nodes[prev].v : "NULL", cur: nodes[cur] ? nodes[cur].v : (cur == null ? "NULL" : "(deleted)") }, ...extra });
+  yield S(2, "Start: cur = head, prev = NULL, i = 1.");
+  while (cur != null && nodes[cur].v !== x) {
+    yield S(3, `cur->data = ${nodes[cur].v} ≠ ${x}. Keep walking.`);
+    prev = cur; cur = nodes[cur].next; i++;
+    yield S(4, `prev = cur, cur = cur->next, i = ${i}.`);
+  }
+  if (cur == null) { yield S(6, `cur is NULL. ${x} is not in the list. Return 0.`, { kase: "not found", done: true }); return; }
+  yield S(3, `Found ${x} at position ${i}.`);
+  const gone = cur;
+  if (prev != null) { nodes[prev].next = nodes[cur].next; yield S(7, `prev->next = cur->next. ${nodes[prev].v} now skips ${x}.`, { gone: [gone], kase: "middle/back" }); }
+  else { head = nodes[cur].next; yield S(8, `<span class="warn">Head case:</span> head = cur->next.`, { gone: [gone], kase: "front" }); }
+  yield S(9, `delete cur. The memory of ${x} goes back to the system.`, { gone: [gone] });
+  delete nodes[gone];
+  cur = null; yield S(10, `Return ${i}. List: ${valuesOf({ nodes, head }).join(" → ") || "empty"}.`, { ptr: {}, done: true });
+}
+const code = DSA.codeview(document.getElementById("code"), SRC_INS, "insertSorted · C++");
+const listSvg = document.getElementById("list");
+function render(s) { drawList(listSvg, s); document.getElementById("case").textContent = s.kase ? `case: ${s.kase}` : ""; }
+const clone = (l) => structuredClone(l);
+const step = DSA.stepper({ controls: document.getElementById("ctl"), caption: document.getElementById("cap"), vars: document.getElementById("vars"), code, render, make: idle });
+function idle() { return (function* () { yield { line: 0, say: "Type a value. Press <strong>insertSorted</strong> or <strong>deleteNode</strong>, then step.", nodes: L.nodes, head: L.head, ptr: {}, vars: { list: valuesOf(L).join(" → ") || "empty" } }; })(); }
+function runOp(kind) {
+  const x = Number(document.getElementById("val").value);
+  const before = clone(L);
+  // commit the result now, so the next operation starts from it
+  const g = (kind === "ins" ? insertGen : deleteGen)(clone(L), x); let last; for (const s of g) last = s; L = { nodes: last.nodes, head: last.head };
+  code.set(kind === "ins" ? SRC_INS : SRC_DEL, kind === "ins" ? "insertSorted · C++" : "deleteNode · C++");
+  step.reset(() => (kind === "ins" ? insertGen : deleteGen)(clone(before), x));
+}
+document.getElementById("ins").addEventListener("click", () => runOp("ins"));
+document.getElementById("del").addEventListener("click", () => runOp("del"));
+document.getElementById("empty").addEventListener("click", () => { L = { nodes: {}, head: null }; step.reset(idle); });
+document.getElementById("preset").addEventListener("click", () => { L = build(M.sorted_list); step.reset(idle); });
+step.reset(idle);
+
+Explainer.predict(document.getElementById("predict-1"), {
+  id: "predict-1", type: "choice", question: "You insert newNode after cur. Which assignment must run first?",
+  choices: ["cur->next = newNode;", "newNode->next = cur->next;", "Either one: the order does not matter."], answer: 1,
+});
+
+/* ---------- Pointer surgery ---------- */
+let S2, done2;
+function surgeryReset() {
+  const b = build(M.surgery_list); const ids = []; for (let id = b.head; id != null; id = b.nodes[id].next) ids.push(id);
+  const nn = nextId++; b.nodes[nn] = { v: M.surgery_insert, next: null };
+  S2 = { ...b, float: nn, after: ids[0], ptr: { cur: ids[0], newNode: nn }, cur: ids[0], nn }; done2 = [];
+  document.getElementById("s-cap").innerHTML = "cur points to 7. newNode holds 6. Choose A or B first.";
+  drawList(document.getElementById("surgery"), S2);
+  ["s-a", "s-b"].forEach((id) => (document.getElementById(id).disabled = false));
+}
+function surgery(op) {
+  const st = S2, cur = st.cur, nn = st.nn;
+  if (op === "a") st.nodes[nn].next = st.nodes[cur].next; else { st.nodes[cur].next = nn; st.float = null; }
+  done2.push(op); document.getElementById("s-" + op).disabled = true;
+  const reach = new Set(); for (let id = st.head; id != null && !reach.has(id); id = st.nodes[id].next) reach.add(id);
+  const lost = Object.keys(st.nodes).map(Number).filter((id) => !reach.has(id) && id !== st.float);
+  let msg;
+  if (done2.join("") === "a") msg = "A ran: newNode->next now holds the address of 5. The rest of the list is safe. Now run B.";
+  else if (done2.join("") === "ab") msg = `<span style="color:var(--green)">Correct order.</span> List: 7 → 6 → 5 → 3 → NULL. No node is lost.`;
+  else if (done2.join("") === "b") msg = `<span class="warn">Warning:</span> B ran first. cur->next held the only address of 5. Now nothing points to 5 or 3: they are orphans, and their memory leaks.`;
+  else msg = `<span class="warn">Too late.</span> A copies cur->next, which is now newNode itself. newNode points to itself, and 5 and 3 stay lost.`;
+  document.getElementById("s-cap").innerHTML = msg + (lost.length ? ` <span style="color:var(--red)">(${lost.length} orphan nodes)</span>` : "");
+  drawList(document.getElementById("surgery"), st);
+}
+document.getElementById("s-a").addEventListener("click", () => surgery("a"));
+document.getElementById("s-b").addEventListener("click", () => surgery("b"));
+document.getElementById("s-reset").addEventListener("click", surgeryReset);
+surgeryReset();
+
+/* ---------- Array vs list shifter ---------- */
+const N = M.shifter_n, kT = Explainer.tracker(3);
+Explainer.slider(document.getElementById("k-slider"), kT, { label: "insert index k", min: 0, max: N, step: 1, format: (v) => String(v) });
+function drawShift(k) {
+  const svgEl = document.getElementById("shift"); svgEl.innerHTML = "";
+  const cw = 600 / (N + 1);
+  DSA.svg("text", { x: 0, y: 14, "font-size": 12, fill: C.muted, text: "array: shift a[k..n−1] one place right" }, svgEl);
+  for (let i = 0; i <= N; i++) {
+    const v = i < k ? (i + 1) * 10 : i === k ? 99 : i * 10, moved = i > k;
+    DSA.svg("rect", { x: i * cw + 2, y: 22, width: cw - 4, height: 38, rx: 4, fill: i === k ? "#3a2a12" : moved ? "#3b1714" : "#111729", stroke: i === k ? C.gold : moved ? C.red : C.blue }, svgEl);
+    DSA.svg("text", { x: i * cw + cw / 2, y: 46, "text-anchor": "middle", "font-size": 13, fill: C.fg, text: v }, svgEl);
+    if (moved) DSA.svg("text", { x: i * cw + cw / 2, y: 74, "text-anchor": "middle", "font-size": 11, fill: C.red, text: "moved" }, svgEl);
+  }
+  DSA.svg("text", { x: 0, y: 112, "font-size": 12, fill: C.muted, text: "list: walk k nodes, then change 2 pointers" }, svgEl);
+  const lw = 600 / (N + 1);
+  for (let i = 0; i <= N; i++) {
+    const isNew = i === k, x = i * lw + 4;
+    DSA.svg("rect", { x, y: 125, width: lw - 22, height: 32, rx: 5, fill: "#111729", stroke: isNew ? C.gold : i < k ? C.yellow : C.blue }, svgEl);
+    DSA.svg("text", { x: x + (lw - 22) / 2, y: 146, "text-anchor": "middle", "font-size": 12, fill: C.fg, text: isNew ? 99 : i < k ? (i + 1) * 10 : i * 10 }, svgEl);
+    if (i < N) DSA.svg("line", { x1: x + lw - 22, y1: 141, x2: x + lw - 4, y2: 141, stroke: (i === k - 1 || i === k) ? C.gold : C.fg, "stroke-width": (i === k - 1 || i === k) ? 3 : 1.4 }, svgEl);
+    if (i < k) DSA.svg("text", { x: x + (lw - 22) / 2, y: 176, "text-anchor": "middle", "font-size": 10, fill: C.yellow, text: "walk" }, svgEl);
+  }
+  document.getElementById("shift-vars").innerHTML = `<span class="var counter"><b>array moves</b>${N - k}</span><span class="var counter"><b>list pointer changes</b>${k === 0 ? "2 (head and n->next)" : 2}</span><span class="var"><b>list walk</b>${k} nodes</span>`;
+}
+kT.on(drawShift); drawShift(kT.get());
+
+/* ---------- Type switcher ---------- */
+const TYPES = {
+  singly: ["Singly", "Each node has one pointer: next. The last node points to NULL."],
+  doubly: ["Doubly", "Each node adds prev. A middle insert changes 4 pointers. Keep a tail pointer too."],
+  circular: ["Circular", "The last node points back to the first node. No node points to NULL."],
+  cdoubly: ["Circular doubly", "next and prev on every node. The first node's prev points to the last node."],
+};
+const typesEl = document.getElementById("types");
+typesEl.innerHTML = Object.entries(TYPES).map(([k, [lab]]) => `<button type="button" data-t="${k}">${lab}</button>`).join("");
+function drawType(t) {
+  typesEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === t)));
+  const svgEl = document.getElementById("type-svg"); svgEl.innerHTML = "";
+  const xs = [90, 250, 410], y = 55, dbl = t === "doubly" || t === "cdoubly", circ = t === "circular" || t === "cdoubly";
+  ["A", "B", "C"].forEach((v, i) => {
+    DSA.svg("rect", { x: xs[i], y, width: 90, height: 40, rx: 6, fill: "#111729", stroke: C.blue, "stroke-width": 2 }, svgEl);
+    DSA.svg("text", { x: xs[i] + 45, y: y + 26, "text-anchor": "middle", "font-size": 15, text: v }, svgEl);
+    if (i < 2) {
+      DSA.svg("line", { x1: xs[i] + 90, y1: y + 13, x2: xs[i + 1], y2: y + 13, stroke: C.fg, "stroke-width": 1.6 }, svgEl);
+      DSA.svg("text", { x: xs[i] + 125, y: y + 8, "text-anchor": "middle", "font-size": 10, fill: C.muted, text: "next" }, svgEl);
+      if (dbl) { DSA.svg("line", { x1: xs[i + 1], y1: y + 29, x2: xs[i] + 90, y2: y + 29, stroke: C.gold, "stroke-width": 1.6 }, svgEl); DSA.svg("text", { x: xs[i] + 125, y: y + 44, "text-anchor": "middle", "font-size": 10, fill: C.gold, text: "prev" }, svgEl); }
+    }
+  });
+  if (circ) {
+    DSA.svg("path", { d: `M${xs[2] + 90},${y + 13} C560,${y - 60} 40,${y - 60} ${xs[0]},${y + 13}`, fill: "none", stroke: C.green, "stroke-width": 1.6 }, svgEl);
+    if (dbl) DSA.svg("path", { d: `M${xs[0]},${y + 29} C40,${y + 110} 560,${y + 110} ${xs[2] + 90},${y + 29}`, fill: "none", stroke: C.gold, "stroke-width": 1.6 }, svgEl);
+  } else {
+    DSA.svg("text", { x: xs[2] + 100, y: y + 17, "font-size": 11, fill: C.muted, text: "→ NULL" }, svgEl);
+    if (dbl) DSA.svg("text", { x: xs[0] - 10, y: y + 33, "text-anchor": "end", "font-size": 11, fill: C.muted, text: "NULL ←" }, svgEl);
+  }
+  document.getElementById("type-note").textContent = TYPES[t][1];
+}
+typesEl.addEventListener("click", (e) => { const b = e.target.closest("[data-t]"); if (b) drawType(b.dataset.t); });
+drawType("singly");
+
+DSA.quiz(document.getElementById("quiz"), "08-linked-list");
+</script>
+</body>
+</html>

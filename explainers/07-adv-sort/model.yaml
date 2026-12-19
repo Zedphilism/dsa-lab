@@ -1,0 +1,26 @@
+values:
+  merge_example: [38, 16, 27, 39, 12, 27]
+  merge_sorted: [12, 16, 27, 27, 38, 39]
+  merge_comparisons: 11
+  partition_example: [5, 15, 7, 2, 4, 1, 8, 10, 3]
+  partition_result: [3, 2, 4, 1, 5, 15, 8, 10, 7]
+  partition_pivot_index: 4
+  race_nlogn_1000: 9966
+  race_half_n2_1000: 500000
+  sorted8_quick: {comparisons: 28, levels: 7}
+  sorted8_median: {comparisons: 13}
+
+allow: [-1, 0, 1, 2, 3, 4, 5, 6, 8, 10, 100, 500, 1000, 2000, 5000]
+
+require: []
+
+claims: []
+
+accept_unjustified: {log: "the number of halvings of n is log2 n; taught in lesson 05 (Big O)"}
+
+terms:
+  - term: swap
+    means: "two items change places"
+    avoid: [exchange, interchange]
+
+quiz: []
