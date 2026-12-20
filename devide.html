@@ -103,7 +103,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#d4d0c8;font:12px Taho
         <div class="hd">Insert Code Template</div>
         <a class="it" data-t="hello"><span>Hello World</span><kbd></kbd></a>
         <a class="it" data-t="bubble"><span>Bubble Sort</span><kbd></kbd></a>
-        <a class="it" data-t="linked"><span>Linked List</span><kbd></kbd></a>
+        <a class="it" data-t="linked"><span>Linked List (Doubly, lab test)</span><kbd></kbd></a>
         <a class="it" data-t="recur"><span>Recursion (factorial, fibonacci)</span><kbd></kbd></a>
         <div class="sep"></div>
         <a class="it" data-a="exit"><span>Exit</span><kbd>Alt+F4</kbd></a>
@@ -276,34 +276,199 @@ int main()
 }
 `,
 linked:`#include <iostream>
+#include <iomanip>
+#include <string>
 using namespace std;
 
-struct Node { double data; Node *next; };
-
-class List {
-    Node *head;
+// SWAP: node class (fields, types, constructor)
+class ItemNode {
 public:
-    List() : head(NULL) {}
-    ~List() { while (head) { Node *t = head; head = head->next; delete t; } }
-    void insertSorted(double x) {
-        Node *cur = head, *prev = NULL;
-        while (cur && x > cur->data) { prev = cur; cur = cur->next; }
-        Node *n = new Node{x, NULL};
-        if (!prev) { n->next = head; head = n; }
-        else { n->next = prev->next; prev->next = n; }
-    }
-    void display() const {
-        for (Node *c = head; c; c = c->next) cout << c->data << " ";
-        cout << endl;
-    }
+  string name;
+  float price;
+  ItemNode *next, *prev;
+  ItemNode(string n = "", float p = 0) {
+    name = n;
+    price = p;
+    next = NULL;
+    prev = NULL;
+  }
 };
 
-int main()
-{
-    List l;
-    l.insertSorted(7); l.insertSorted(5); l.insertSorted(6);
-    l.display();
-    return 0;
+class List {                              // SWAP: class name
+private:
+  ItemNode *head; // SWAP: node type
+  ItemNode *tail; // SWAP: node type
+
+  // Helper for Task 4 (recursive print backward)
+  void printBackwardHelper(ItemNode *cur) { // SWAP: node type
+    if (cur == NULL)
+      return;
+    // SWAP: output format & field names
+    cout << "[" << setw(8) << cur->name << cur->price << "]";
+    if (cur->prev != NULL)
+      cout << " <- ";
+    printBackwardHelper(cur->prev);
+  }
+
+  // Helpers for Task 7 (quick sort by data swap)
+  ItemNode *partition(ItemNode *first, ItemNode *last) { // SWAP: node type
+    float pivot = first->price; // SWAP: sort field & type
+    ItemNode *cut = first;      // SWAP: node type
+
+    for (ItemNode *i = first->next; i != last->next; i = i->next) {
+      if (i->price < pivot) { // SWAP: < (asc) or > (desc)
+        cut = cut->next;
+        // SWAP: swap ALL data fields
+        swap(cut->name, i->name);
+        swap(cut->price, i->price);
+      }
+    }
+    // SWAP: swap ALL data fields
+    swap(first->name, cut->name);
+    swap(first->price, cut->price);
+
+    // SWAP: exact print line after each partition (remove if not asked)
+    cout << "Pivot " << pivot << ": ";
+    for (ItemNode *p = head; p != NULL; p = p->next) {
+      cout << p->price; // SWAP: sort field
+      if (p->next != NULL)
+        cout << " ";
+    }
+    cout << endl;
+
+    return cut;
+  }
+
+  void quickSortHelper(ItemNode *first, ItemNode *last) { // SWAP: node type
+    if (first == NULL || last == NULL || first == last || first == last->next)
+      return;
+    ItemNode *cut = partition(first, last);
+    quickSortHelper(first, cut->prev);
+    quickSortHelper(cut->next, last);
+  }
+
+public:
+  List() { // SWAP: class name
+    head = NULL;
+    tail = NULL;
+  }
+
+  // Task 1: Insert at FRONT
+  void task1(ItemNode *newNode) { // SWAP: name & node type
+    if (head == NULL) {
+      head = tail = newNode;
+    } else {
+      newNode->next = head;
+      head->prev = newNode;
+      head = newNode;
+    }
+  }
+
+  // Task 2: Insert at END
+  void task2(ItemNode *newNode) { // SWAP: name & node type
+    if (head == NULL) {
+      head = tail = newNode;
+    } else {
+      tail->next = newNode;
+      newNode->prev = tail;
+      tail = newNode;
+    }
+  }
+
+  // Task 3: Print FORWARD (Loop)
+  void task3() {          // SWAP: name
+    ItemNode *cur = head; // SWAP: node type
+    int count = 0;        // SWAP: remove if not asked
+    float total = 0;      // SWAP: remove if not asked
+
+    cout << "Print forward: "; // SWAP: label
+    while (cur != NULL) {
+      // SWAP: output format & field names
+      cout << "[" << setw(8) << cur->name << cur->price << "]";
+      if (cur->next != NULL)
+        cout << " -> ";
+      count++;
+      total += cur->price; // SWAP: field summed
+      cur = cur->next;
+    }
+    // SWAP: summary line
+    cout << endl << "Items: " << count << ", Total: RM" << total << endl;
+  }
+
+  // Task 4: Print BACKWARD (Recursion)
+  void task4() {                // SWAP: name
+    cout << "Print backward: "; // SWAP: label
+    printBackwardHelper(tail);
+    cout << endl;
+  }
+
+  // Task 5: Insert AFTER target (Loop)
+  void task5(ItemNode *newNode,
+             string target) { // SWAP: name, node type, key type
+    ItemNode *cur = head;
+    while (cur != NULL && cur->name != target) { // SWAP: search field
+      cur = cur->next;
+    }
+    if (cur == NULL) {
+      // SWAP: exact error message
+      cout << target << " not found. " << newNode->name << " not inserted."
+           << endl;
+      delete newNode;
+      return;
+    }
+    newNode->next = cur->next;
+    newNode->prev = cur;
+    if (cur->next != NULL)
+      cur->next->prev = newNode;
+    else
+      tail = newNode;
+    cur->next = newNode;
+  }
+
+  // Task 6: DELETE by target
+  void task6(string target) { // SWAP: name & key type
+    ItemNode *cur = head;
+    while (cur != NULL && cur->name != target) { // SWAP: search field
+      cur = cur->next;
+    }
+    if (cur == NULL) {
+      // SWAP: exact error message
+      cout << target << " not found. Nothing deleted." << endl;
+      return;
+    }
+    if (cur->prev != NULL)
+      cur->prev->next = cur->next;
+    else
+      head = cur->next;
+
+    if (cur->next != NULL)
+      cur->next->prev = cur->prev;
+    else
+      tail = cur->prev;
+
+    delete cur;
+  }
+
+  // Task 7: Quick Sort
+  void task7() {                            // SWAP: name
+    cout << "Quick sort by price:" << endl; // SWAP: header
+    quickSortHelper(head, tail);
+  }
+};
+
+int main() {
+  List L; // SWAP: class name
+  L.task1(new ItemNode("Pen", 2.5));
+  L.task2(new ItemNode("Book", 12.0));
+  L.task2(new ItemNode("Bag", 45.9));
+  L.task3();
+  L.task4();
+  L.task5(new ItemNode("Ruler", 3.0), "Book");
+  L.task6("Pen");
+  L.task3();
+  L.task7();
+  L.task3();
+  return 0;
 }
 `,
 recur:`#include <iostream>
